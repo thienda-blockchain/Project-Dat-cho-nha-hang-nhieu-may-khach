@@ -1,4 +1,3 @@
-
 package de38_datchonhahang.nghiepvu;
 
 import java.util.ArrayList;
@@ -93,11 +92,11 @@ public class KhoTrangThai {
                 .findFirst();
     }
 
-    public boolean coKhungGio(KhungGio gio) {
+    public synchronized boolean coKhungGio(KhungGio gio) {
         return gio != null && banBan.containsKey(gio);
     }
 
-    public Set<Ban> banBan(KhungGio gio) {
+    public synchronized Set<Ban> banBan(KhungGio gio) {
         Set<Ban> cacBan = banBan.get(gio);
 
         if (cacBan == null) {
@@ -107,7 +106,7 @@ public class KhoTrangThai {
         return Collections.unmodifiableSet(new HashSet<>(cacBan));
     }
 
-    public void them(DatCho datCho) {
+    public synchronized void them(DatCho datCho) {
         if (datCho == null) {
             throw new IllegalArgumentException("Đặt chỗ không được null");
         }
@@ -146,11 +145,11 @@ public class KhoTrangThai {
         capNhatBoDem(maDat);
     }
 
-    public Optional<DatCho> timDat(String maDat) {
+    public synchronized Optional<DatCho> timDat(String maDat) {
         return Optional.ofNullable(datCho.get(maDat));
     }
 
-    public Optional<DatCho> go(String maDat) {
+    public synchronized Optional<DatCho> go(String maDat) {
         DatCho datDaGo = datCho.remove(maDat);
 
         if (datDaGo == null) {
@@ -177,11 +176,11 @@ public class KhoTrangThai {
         return maDat;
     }
 
-    public List<DatCho> chupDatCho() {
+    public synchronized List<DatCho> chupDatCho() {
         return new ArrayList<>(datCho.values());
     }
 
-    public void khoiPhuc(List<DatCho> danhSach) {
+    public synchronized void khoiPhuc(List<DatCho> danhSach) {
         if (danhSach == null) {
             throw new IllegalArgumentException(
                     "Danh sách đặt chỗ không được null");
