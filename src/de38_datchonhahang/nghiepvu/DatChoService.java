@@ -1,15 +1,15 @@
-
 package de38_datchonhahang.nghiepvu;
 
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import java.util.stream.Collectors;
-import java.util.Map;
 import java.util.TreeMap;
+import java.util.concurrent.locks.ReentrantLock;
+import java.util.stream.Collectors;
 
 import de38_datchonhahang.luutru.LuuTruTrangThai;
 import de38_datchonhahang.model.Ban;
@@ -28,7 +28,8 @@ public class DatChoService {
 
     public DatChoService(KhoTrangThai kho, KhoaBan khoa, LuuTruTrangThai luuTru) {
         this.kho = Objects.requireNonNull(kho, "Kho trạng thái không được null");
-        this.khoa = khoa;
+        // Không truyền khoá thì tự tạo từ danh sách bàn của kho, để mã cũ (và test cũ) vẫn chạy được.
+        this.khoa = khoa != null ? khoa : new KhoaBan(kho.tatCaBan());
         this.luuTru = luuTru;
     }
 
@@ -77,7 +78,6 @@ public class DatChoService {
         return new KetQua.ThanhCong<>(List.copyOf(ketQua));
     }
 
-    
     // Tạo các dòng hiển thị cho một khung giờ.
     private List<String> taoDongXem(KhungGio gio) {
         // Lấy bản sao danh sách bàn đã đặt.
@@ -134,7 +134,6 @@ public class DatChoService {
         return List.copyOf(ketQua);
     }
 
-
     // CN-07: kiểm tra điều kiện và thực hiện đặt bàn.
     public KetQua<DatCho> dat(String maBan, KhungGio gio, int soKhach, String tenKhach) {
 
@@ -175,29 +174,36 @@ public class DatChoService {
             );
         }
 
-        // Bước 5: Kiểm tra bàn đã được đặt trong khung giờ này chưa.
-        if (kho.banBan(gio).contains(ban)) {
-            return new KetQua.ThatBai<>(
-                    MaLoi.BAN_BAN,
-                    "Bàn đã được đặt trong khung giờ này: " + maBan
+        // Bước 5 và 6 phải là một khối không bị luồng khác xen vào: kiểm tra bàn trống rồi mới đặt.
+        // Khoá theo bàn: hai khách đặt cùng bàn thì xếp hàng, khách đặt bàn khác không bị chặn.
+        ReentrantLock khoaCuaBan = khoa.lay(maBan);
+        khoaCuaBan.lock();
+        try {
+            // Bước 5: Kiểm tra bàn đã được đặt trong khung giờ này chưa.
+            if (kho.banBan(gio).contains(ban)) {
+                return new KetQua.ThatBai<>(
+                        MaLoi.BAN_BAN,
+                        "Bàn đã được đặt trong khung giờ này: " + maBan
+                );
+            }
+
+            // Bước 6: Sinh mã, tạo lượt đặt và lưu vào kho trạng thái.
+            DatCho datCho = new DatCho(
+                    kho.sinhMaDat(),
+                    tenKhach,
+                    ban,
+                    gio,
+                    soKhach
             );
+
+            kho.them(datCho);
+
+            // Trả về kết quả đặt bàn thành công.
+            return new KetQua.ThanhCong<>(datCho);
+        } finally {
+            khoaCuaBan.unlock(); // luôn nhả khoá, kể cả khi có ngoại lệ
         }
-
-        // Bước 6: Sinh mã, tạo lượt đặt và lưu vào kho trạng thái.
-        DatCho datCho = new DatCho(
-                kho.sinhMaDat(),
-                tenKhach,
-                ban,
-                gio,
-                soKhach
-        );
-
-        kho.them(datCho);
-
-        // Trả về kết quả đặt bàn thành công.
-        return new KetQua.ThanhCong<>(datCho);
     }
-
 
     // CN-08: huỷ đặt chỗ theo mã đặt và xác minh tên khách.
     public KetQua<DatCho> huy(String maDat, String tenKhach) {
@@ -229,18 +235,24 @@ public class DatChoService {
             );
         }
 
-        // Bước 4: Huỷ đặt chỗ và giải phóng bàn.
-        DatCho datDaHuy = kho.go(maDat).orElse(null);
+        // Bước 4: Huỷ đặt chỗ và giải phóng bàn, trong vùng khoá của bàn đó.
+        ReentrantLock khoaCuaBan = khoa.lay(datCho.ban().ma());
+        khoaCuaBan.lock();
+        try {
+            DatCho datDaHuy = kho.go(maDat).orElse(null);
 
-        if (datDaHuy == null) {
-            return new KetQua.ThatBai<>(
-                    MaLoi.DAT_KHONG_TON_TAI,
-                    "Đặt chỗ không còn tồn tại: " + maDat
-            );
+            if (datDaHuy == null) {
+                return new KetQua.ThatBai<>(
+                        MaLoi.DAT_KHONG_TON_TAI,
+                        "Đặt chỗ không còn tồn tại: " + maDat
+                );
+            }
+
+            // Bước 5: Trả về đặt chỗ đã huỷ.
+            return new KetQua.ThanhCong<>(datDaHuy);
+        } finally {
+            khoaCuaBan.unlock();
         }
-
-        // Bước 5: Trả về đặt chỗ đã huỷ.
-        return new KetQua.ThanhCong<>(datDaHuy);
     }
 
     public KetQua<Double> tyLeLapDay(KhungGio gio) {
