@@ -1,3 +1,4 @@
+
 package de38_datchonhahang.nghiepvu;
 
 import java.util.ArrayList;
@@ -216,6 +217,12 @@ public class KhoTrangThai {
             if (!banCauHinh.equals(dat.ban())) {
                 throw new IllegalArgumentException(
                         "Thông tin bàn không khớp cấu hình: " + dat.ban().ma());
+            }
+
+            if (dat.soKhach() > banCauHinh.sucChua()) {
+                throw new IllegalArgumentException(
+                        "Số khách vượt quá sức chứa của bàn: "
+                                + banCauHinh.ma());
             }
 
             Set<Ban> cacBanBan = banBanMoi.get(dat.gio());

@@ -294,4 +294,70 @@ class KhoTrangThaiTest {
         assertThrows(UnsupportedOperationException.class,
                 () -> kho.banBan(gio18()).add(ban01()));
     }
+
+    @Test
+    void khoiPhucDatChoCoBanKhongConTrongCauHinhThiBaoLoi() {
+        KhoTrangThai kho = new KhoTrangThai(
+                List.of(ban02()),
+                List.of(gio18(), gio19())
+        );
+
+        DatCho datCu = taoDatCho("DC01", ban01(), gio18());
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> kho.khoiPhuc(List.of(datCu))
+        );
+
+        assertTrue(kho.chupDatCho().isEmpty());
+        assertTrue(kho.banBan(gio18()).isEmpty());
+    }
+
+    @Test
+    void khoiPhucDatChoCoSucChuaBanThayDoiThiBaoLoi() {
+        Ban banMoi = new Ban("B01", 8);
+
+        KhoTrangThai kho = new KhoTrangThai(
+                List.of(banMoi, ban02()),
+                List.of(gio18(), gio19())
+        );
+
+        DatCho datCu = taoDatCho("DC01", ban01(), gio18());
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> kho.khoiPhuc(List.of(datCu))
+        );
+
+        assertTrue(kho.chupDatCho().isEmpty());
+        assertTrue(kho.banBan(gio18()).isEmpty());
+    }
+
+    @Test
+    void khoiPhucDatChoVuotSucChuaThiBaoLoiVaGiuTrangThaiCu() {
+        KhoTrangThai kho = taoKho();
+
+        DatCho cu = taoDatCho(
+                "DC01", ban01(), gio18());
+
+        kho.them(cu);
+
+        DatCho khongHopLe = new DatCho(
+                "DC02",
+                "Tran Thi B",
+                ban02(),
+                gio19(),
+                7
+        );
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> kho.khoiPhuc(List.of(khongHopLe))
+        );
+
+        assertEquals(List.of(cu), kho.chupDatCho());
+
+        assertTrue(kho.banBan(gio18()).contains(ban01()));
+        assertTrue(kho.banBan(gio19()).isEmpty());
+    }
 }

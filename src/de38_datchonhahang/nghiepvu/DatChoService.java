@@ -1,16 +1,18 @@
+
 package de38_datchonhahang.nghiepvu;
 
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.Map;
 import java.util.TreeMap;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.stream.Collectors;
 
+import de38_datchonhahang.luutru.LuuTruException;
 import de38_datchonhahang.luutru.LuuTruTrangThai;
 import de38_datchonhahang.model.Ban;
 import de38_datchonhahang.model.DatCho;
@@ -26,9 +28,11 @@ public class DatChoService {
     private final KhoaBan khoa;
     private final LuuTruTrangThai luuTru;
 
+    // CN-16: tuần tự hóa các giao dịch có ghi dữ liệu xuống tệp.
+    private final ReentrantLock khoaGiaoDich = new ReentrantLock();
+
     public DatChoService(KhoTrangThai kho, KhoaBan khoa, LuuTruTrangThai luuTru) {
         this.kho = Objects.requireNonNull(kho, "Kho trạng thái không được null");
-        // Không truyền khoá thì tự tạo từ danh sách bàn của kho, để mã cũ (và test cũ) vẫn chạy được.
         this.khoa = khoa != null ? khoa : new KhoaBan(kho.tatCaBan());
         this.luuTru = luuTru;
     }
@@ -134,10 +138,10 @@ public class DatChoService {
         return List.copyOf(ketQua);
     }
 
-    // CN-07: kiểm tra điều kiện và thực hiện đặt bàn.
-    public KetQua<DatCho> dat(String maBan, KhungGio gio, int soKhach, String tenKhach) {
+    // CN-07 và CN-16: đặt bàn, lưu trạng thái và hoàn tác nếu lưu thất bại.
+    public KetQua<DatCho> dat(
+            String maBan, KhungGio gio, int soKhach, String tenKhach) {
 
-        // Bước 1: Kiểm tra tham số đầu vào.
         if (maBan == null || maBan.isBlank()
                 || gio == null
                 || soKhach <= 0
@@ -148,67 +152,97 @@ public class DatChoService {
             );
         }
 
-        // Bước 2: Kiểm tra bàn có tồn tại trong cấu hình.
-        Ban ban = kho.timBan(maBan).orElse(null);
+        // Nếu có bật lưu trữ, khóa toàn bộ giao dịch trước.
+        boolean coKhoaGiaoDich = luuTru != null;
 
-        if (ban == null) {
-            return new KetQua.ThatBai<>(
-                    MaLoi.BAN_KHONG_TON_TAI,
-                    "Bàn không tồn tại: " + maBan
-            );
+        if (coKhoaGiaoDich) {
+            khoaGiaoDich.lock();
         }
 
-        // Bước 3: Kiểm tra khung giờ có tồn tại.
-        if (!kho.coKhungGio(gio)) {
-            return new KetQua.ThatBai<>(
-                    MaLoi.GIO_KHONG_TON_TAI,
-                    "Khung giờ không tồn tại: " + gio.gioBatDau()
-            );
-        }
-
-        // Bước 4: Kiểm tra số khách không vượt sức chứa của bàn.
-        if (soKhach > ban.sucChua()) {
-            return new KetQua.ThatBai<>(
-                    MaLoi.QUA_SUC_CHUA,
-                    "Số khách vượt quá sức chứa của bàn " + maBan
-            );
-        }
-
-        // Bước 5 và 6 phải là một khối không bị luồng khác xen vào: kiểm tra bàn trống rồi mới đặt.
-        // Khoá theo bàn: hai khách đặt cùng bàn thì xếp hàng, khách đặt bàn khác không bị chặn.
-        ReentrantLock khoaCuaBan = khoa.lay(maBan);
-        khoaCuaBan.lock();
         try {
-            // Bước 5: Kiểm tra bàn đã được đặt trong khung giờ này chưa.
-            if (kho.banBan(gio).contains(ban)) {
+            Ban ban = kho.timBan(maBan).orElse(null);
+
+            if (ban == null) {
                 return new KetQua.ThatBai<>(
-                        MaLoi.BAN_BAN,
-                        "Bàn đã được đặt trong khung giờ này: " + maBan
+                        MaLoi.BAN_KHONG_TON_TAI,
+                        "Bàn không tồn tại: " + maBan
                 );
             }
 
-            // Bước 6: Sinh mã, tạo lượt đặt và lưu vào kho trạng thái.
-            DatCho datCho = new DatCho(
-                    kho.sinhMaDat(),
-                    tenKhach,
-                    ban,
-                    gio,
-                    soKhach
-            );
+            // Khóa riêng bàn đang được yêu cầu.
+            ReentrantLock khoaCuaBan = khoa == null ? null : khoa.lay(maBan);
 
-            kho.them(datCho);
+            if (khoaCuaBan != null) {
+                khoaCuaBan.lock();
+            }
 
-            // Trả về kết quả đặt bàn thành công.
-            return new KetQua.ThanhCong<>(datCho);
+            try {
+                // Kiểm tra lại trạng thái sau khi đã lấy khóa.
+                if (!kho.coKhungGio(gio)) {
+                    return new KetQua.ThatBai<>(
+                            MaLoi.GIO_KHONG_TON_TAI,
+                            "Khung giờ không tồn tại: " + gio.gioBatDau()
+                    );
+                }
+
+                if (soKhach > ban.sucChua()) {
+                    return new KetQua.ThatBai<>(
+                            MaLoi.QUA_SUC_CHUA,
+                            "Số khách vượt quá sức chứa của bàn " + maBan
+                    );
+                }
+
+                if (kho.banBan(gio).contains(ban)) {
+                    return new KetQua.ThatBai<>(
+                            MaLoi.BAN_BAN,
+                            "Bàn đã được đặt trong khung giờ này: " + maBan
+                    );
+                }
+
+                DatCho datCho = new DatCho(
+                        kho.sinhMaDat(),
+                        tenKhach,
+                        ban,
+                        gio,
+                        soKhach
+                );
+
+                kho.them(datCho);
+
+                // CN-16: lưu trạng thái mới xuống tệp.
+                if (luuTru != null) {
+                    try {
+                        luuTru.luu(kho.chupDatCho());
+                    } catch (LuuTruException e) {
+                        // Lưu thất bại: hoàn tác đúng lượt đặt vừa thêm.
+                        kho.go(datCho.maDat());
+
+                        return new KetQua.ThatBai<>(
+                                MaLoi.LOI_HE_THONG,
+                                "Không thể lưu trạng thái đặt bàn: " + e.getMessage()
+                        );
+                    }
+                }
+
+                return new KetQua.ThanhCong<>(datCho);
+
+            } finally {
+                if (khoaCuaBan != null) {
+                    khoaCuaBan.unlock();
+                }
+            }
+
         } finally {
-            khoaCuaBan.unlock(); // luôn nhả khoá, kể cả khi có ngoại lệ
+            if (coKhoaGiaoDich) {
+                khoaGiaoDich.unlock();
+            }
         }
     }
 
-    // CN-08: huỷ đặt chỗ theo mã đặt và xác minh tên khách.
+
+    // CN-08 và CN-16: hủy đặt chỗ, lưu trạng thái và hoàn tác nếu lưu thất bại.
     public KetQua<DatCho> huy(String maDat, String tenKhach) {
 
-        // Bước 1: Kiểm tra tham số đầu vào.
         if (maDat == null || maDat.isBlank()
                 || tenKhach == null || tenKhach.isBlank()) {
             return new KetQua.ThatBai<>(
@@ -217,41 +251,86 @@ public class DatChoService {
             );
         }
 
-        // Bước 2: Tìm đặt chỗ theo mã.
-        DatCho datCho = kho.timDat(maDat).orElse(null);
+        boolean coKhoaGiaoDich = luuTru != null;
 
-        if (datCho == null) {
-            return new KetQua.ThatBai<>(
-                    MaLoi.DAT_KHONG_TON_TAI,
-                    "Đặt chỗ không tồn tại: " + maDat
-            );
+        if (coKhoaGiaoDich) {
+            khoaGiaoDich.lock();
         }
 
-        // Bước 3: Xác minh tên khách.
-        if (!datCho.tenKhach().equals(tenKhach)) {
-            return new KetQua.ThatBai<>(
-                    MaLoi.SAI_THAM_SO,
-                    "Tên khách không khớp với thông tin đặt chỗ"
-            );
-        }
-
-        // Bước 4: Huỷ đặt chỗ và giải phóng bàn, trong vùng khoá của bàn đó.
-        ReentrantLock khoaCuaBan = khoa.lay(datCho.ban().ma());
-        khoaCuaBan.lock();
         try {
-            DatCho datDaHuy = kho.go(maDat).orElse(null);
+            // Tìm lần đầu để xác định bàn cần khóa.
+            DatCho datCho = kho.timDat(maDat).orElse(null);
 
-            if (datDaHuy == null) {
+            if (datCho == null) {
                 return new KetQua.ThatBai<>(
                         MaLoi.DAT_KHONG_TON_TAI,
-                        "Đặt chỗ không còn tồn tại: " + maDat
+                        "Đặt chỗ không tồn tại: " + maDat
                 );
             }
 
-            // Bước 5: Trả về đặt chỗ đã huỷ.
-            return new KetQua.ThanhCong<>(datDaHuy);
+            String maBan = datCho.ban().ma();
+
+            ReentrantLock khoaCuaBan = khoa == null ? null : khoa.lay(maBan);
+
+            if (khoaCuaBan != null) {
+                khoaCuaBan.lock();
+            }
+
+            try {
+                // Tìm lại sau khi đã lấy khóa để tránh sử dụng dữ liệu cũ.
+                datCho = kho.timDat(maDat).orElse(null);
+
+                if (datCho == null) {
+                    return new KetQua.ThatBai<>(
+                            MaLoi.DAT_KHONG_TON_TAI,
+                            "Đặt chỗ không còn tồn tại: " + maDat
+                    );
+                }
+
+                if (!datCho.tenKhach().equals(tenKhach)) {
+                    return new KetQua.ThatBai<>(
+                            MaLoi.SAI_THAM_SO,
+                            "Tên khách không khớp với thông tin đặt chỗ"
+                    );
+                }
+
+                // Thực hiện hủy.
+                DatCho datDaHuy = kho.go(maDat).orElse(null);
+
+                if (datDaHuy == null) {
+                    return new KetQua.ThatBai<>(
+                            MaLoi.DAT_KHONG_TON_TAI,
+                            "Đặt chỗ không còn tồn tại: " + maDat
+                    );
+                }
+
+                // CN-16: lưu trạng thái sau khi hủy.
+                if (luuTru != null) {
+                    try {
+                        luuTru.luu(kho.chupDatCho());
+                    } catch (LuuTruException e) {
+                        // Lưu thất bại: khôi phục lượt đặt vừa bị hủy.
+                        kho.them(datDaHuy);
+
+                        return new KetQua.ThatBai<>(
+                                MaLoi.LOI_HE_THONG,
+                                "Không thể lưu trạng thái hủy đặt bàn: " + e.getMessage()
+                        );
+                    }
+                }
+
+                return new KetQua.ThanhCong<>(datDaHuy);
+
+            } finally {
+                if (khoaCuaBan != null) {
+                    khoaCuaBan.unlock();
+                }
+            }
+
         } finally {
-            khoaCuaBan.unlock();
+            if (coKhoaGiaoDich) {
+                khoaGiaoDich.unlock();
+            }
         }
     }
 
