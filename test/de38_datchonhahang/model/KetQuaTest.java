@@ -1,3 +1,4 @@
+
 package de38_datchonhahang.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -22,15 +23,22 @@ class KetQuaTest {
 
     @Test
     void thatBaiGiuMaLoi() {
-        KetQua<Ban> kq = new KetQua.ThatBai<>(MaLoi.BAN_BAN, "Bàn đã có người đặt");
+        KetQua<Ban> kq = new KetQua.ThatBai<>(
+                MaLoi.BAN_BAN, "Bàn đã có người đặt");
         assertEquals("LOI BAN_BAN", moTa(kq));
     }
 
-    // switch phải bao phủ đủ hai kiểu con của sealed interface, không cần nhánh default
+    // Sử dụng instanceof để tương thích Java 17.
     private static String moTa(KetQua<Ban> kq) {
-        return switch (kq) {
-            case KetQua.ThanhCong<Ban> tc -> "OK " + tc.giaTri().ma();
-            case KetQua.ThatBai<Ban> tb -> "LOI " + tb.maLoi();
-        };
+        if (kq instanceof KetQua.ThanhCong<Ban> tc) {
+            return "OK " + tc.giaTri().ma();
+        }
+
+        if (kq instanceof KetQua.ThatBai<Ban> tb) {
+            return "LOI " + tb.maLoi();
+        }
+
+        throw new IllegalStateException(
+                "Kiểu kết quả không được hỗ trợ");
     }
 }

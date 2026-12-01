@@ -1,6 +1,9 @@
 
 package de38_datchonhahang.nghiepvu;
 
+import de38_datchonhahang.luutru.LuuTruException;
+import org.junit.jupiter.api.io.TempDir;
+import java.nio.file.Path;
 import de38_datchonhahang.luutru.LuuTruTrangThai;
 import de38_datchonhahang.model.Ban;
 import de38_datchonhahang.model.KetQua;
@@ -14,6 +17,9 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class DatChoServiceTest {
+
+        @TempDir
+        Path thuMucTam;
 
     private DatChoService taoService() {
         List<Ban> dsBan = List.of(
@@ -338,10 +344,12 @@ class DatChoServiceTest {
 
         KhoTrangThai kho = new KhoTrangThai(dsBan, dsGio);
 
-        kho.them(new DatCho(
+        DatCho datCho = new DatCho(
                 "DC01", "Nguyen Van A",
                 new Ban("B01", 4), new KhungGio(8), 2
-        ));
+        );
+
+        kho.them(datCho);
 
         DatChoService service = new DatChoService(kho, null, null);
 
@@ -355,6 +363,12 @@ class DatChoServiceTest {
         assertEquals(MaLoi.SAI_THAM_SO, thatBai.maLoi());
 
         assertTrue(kho.timDat("DC01").isPresent());
+
+        assertEquals(
+                datCho,
+                kho.timDat("DC01").orElseThrow()
+        );
+
         assertTrue(kho.banBan(new KhungGio(8)).contains(new Ban("B01", 4)));
     }
 
@@ -719,5 +733,150 @@ class DatChoServiceTest {
 
         assertEquals(0.0, tyLe);
     }
+
+
+    // CN-16: DAT thành công phải ghi đặt chỗ mới xuống tệp.
+    @Test
+    void datThanhCongPhaiLuuDatChoVaoTep() throws Exception {
+        List<Ban> dsBan = List.of(new Ban("B01", 4));
+        List<KhungGio> dsGio = List.of(new KhungGio(8));
+
+        KhoTrangThai kho = new KhoTrangThai(dsBan, dsGio);
+
+        Path tep = thuMucTam.resolve("dat-thanh-cong.dat");
+        LuuTruTrangThai luuTru = new LuuTruTrangThai(tep.toString());
+
+        DatChoService service = new DatChoService(kho, null, luuTru);
+
+        KetQua<DatCho> ketQua = service.dat(
+                "B01", new KhungGio(8), 3, "Nguyen Van A"
+        );
+
+        assertInstanceOf(KetQua.ThanhCong.class, ketQua);
+
+        DatCho datCho =
+                ((KetQua.ThanhCong<DatCho>) ketQua).giaTri();
+
+        List<DatCho> duLieuDaLuu = luuTru.nap();
+
+        assertEquals(1, duLieuDaLuu.size());
+        assertEquals(datCho.maDat(), duLieuDaLuu.get(0).maDat());
+        assertEquals("Nguyen Van A", duLieuDaLuu.get(0).tenKhach());
+    }
+
+    // CN-16: HUY thành công phải cập nhật tệp, loại bỏ đặt chỗ đã hủy.
+    @Test
+    void huyThanhCongPhaiCapNhatTep() throws Exception {
+        List<Ban> dsBan = List.of(new Ban("B01", 4));
+        List<KhungGio> dsGio = List.of(new KhungGio(8));
+
+        KhoTrangThai kho = new KhoTrangThai(dsBan, dsGio);
+
+        DatCho datCho = new DatCho(
+                "DC01",
+                "Nguyen Van A",
+                new Ban("B01", 4),
+                new KhungGio(8),
+                2
+        );
+
+        kho.them(datCho);
+
+        Path tep = thuMucTam.resolve("huy-thanh-cong.dat");
+        LuuTruTrangThai luuTru = new LuuTruTrangThai(tep.toString());
+
+        // Tạo trạng thái ban đầu trong tệp.
+        luuTru.luu(kho.chupDatCho());
+
+        DatChoService service = new DatChoService(kho, null, luuTru);
+
+        KetQua<DatCho> ketQua = service.huy(
+                "DC01", "Nguyen Van A"
+        );
+
+        assertInstanceOf(KetQua.ThanhCong.class, ketQua);
+        assertTrue(luuTru.nap().isEmpty());
+    }
+
+    // CN-16: Nếu lưu DAT thất bại, đặt chỗ mới phải được rollback.
+    @Test
+    void datThatBaiKhiLuuTepPhaiRollbackTrangThai() {
+        List<Ban> dsBan = List.of(new Ban("B01", 4));
+        List<KhungGio> dsGio = List.of(new KhungGio(8));
+
+        KhoTrangThai kho = new KhoTrangThai(dsBan, dsGio);
+
+        LuuTruTrangThai luuTruLoi = new LuuTruTrangThai("khong-su-dung.dat") {
+            @Override
+            public void luu(List<DatCho> danhSach) throws LuuTruException {
+                throw new LuuTruException("Lỗi lưu giả lập");
+            }
+        };
+
+        DatChoService service = new DatChoService(kho, null, luuTruLoi);
+
+        KetQua<DatCho> ketQua = service.dat(
+                "B01", new KhungGio(8), 3, "Nguyen Van A"
+        );
+
+        assertInstanceOf(KetQua.ThatBai.class, ketQua);
+
+        KetQua.ThatBai<?> thatBai = (KetQua.ThatBai<?>) ketQua;
+        assertEquals(MaLoi.LOI_HE_THONG, thatBai.maLoi());
+
+        // Không còn đặt chỗ mới trong bộ nhớ.
+        assertTrue(kho.chupDatCho().isEmpty());
+
+        // Bàn phải trở về trạng thái trống.
+        assertTrue(kho.banBan(new KhungGio(8)).isEmpty());
+    }
+
+    // CN-16: Nếu lưu HUY thất bại, đặt chỗ phải được khôi phục.
+    @Test
+    void huyThatBaiKhiLuuTepPhaiKhoiPhucDatCho() {
+        List<Ban> dsBan = List.of(new Ban("B01", 4));
+        List<KhungGio> dsGio = List.of(new KhungGio(8));
+
+        KhoTrangThai kho = new KhoTrangThai(dsBan, dsGio);
+
+        DatCho datCho = new DatCho(
+                "DC01",
+                "Nguyen Van A",
+                new Ban("B01", 4),
+                new KhungGio(8),
+                2
+        );
+
+        kho.them(datCho);
+
+        LuuTruTrangThai luuTruLoi = new LuuTruTrangThai("khong-su-dung.dat") {
+            @Override
+            public void luu(List<DatCho> danhSach) throws LuuTruException {
+                throw new LuuTruException("Lỗi lưu giả lập");
+            }
+        };
+
+        DatChoService service = new DatChoService(kho, null, luuTruLoi);
+
+        KetQua<DatCho> ketQua = service.huy(
+                "DC01", "Nguyen Van A"
+        );
+
+        assertInstanceOf(KetQua.ThatBai.class, ketQua);
+
+        KetQua.ThatBai<?> thatBai = (KetQua.ThatBai<?>) ketQua;
+        assertEquals(MaLoi.LOI_HE_THONG, thatBai.maLoi());
+
+        // Đặt chỗ phải được khôi phục.
+        assertTrue(kho.timDat("DC01").isPresent());
+
+        // Bàn vẫn phải được đánh dấu đã đặt.
+        assertTrue(kho.banBan(new KhungGio(8)).contains(
+                new Ban("B01", 4)
+        ));
+
+        assertEquals(1, kho.chupDatCho().size());
+    }
+
 
 }

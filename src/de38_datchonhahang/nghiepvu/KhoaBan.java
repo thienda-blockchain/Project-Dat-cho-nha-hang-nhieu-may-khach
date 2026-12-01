@@ -1,3 +1,4 @@
+
 package de38_datchonhahang.nghiepvu;
 
 import java.util.HashMap;
@@ -15,18 +16,29 @@ public class KhoaBan {
 
     public KhoaBan(List<Ban> tatCaBan) {
         Objects.requireNonNull(tatCaBan, "Danh sách bàn không được null");
+
         Map<String, ReentrantLock> m = new HashMap<>();
+
         for (Ban ban : tatCaBan) {
-            m.put(ban.ma(), new ReentrantLock());
+            Objects.requireNonNull(ban, "Danh sách bàn không được chứa null");
+
+            if (m.putIfAbsent(ban.ma(), new ReentrantLock()) != null) {
+                throw new IllegalArgumentException(
+                        "Mã bàn bị trùng: " + ban.ma());
+            }
         }
-        this.khoa = Map.copyOf(m); // bất biến sau khi tạo nên nhiều luồng đọc không cần đồng bộ
+
+        this.khoa = Map.copyOf(m);
     }
 
     public ReentrantLock lay(String maBan) {
         ReentrantLock khoaCuaBan = maBan == null ? null : khoa.get(maBan);
+
         if (khoaCuaBan == null) {
-            throw new IllegalArgumentException("Không có khoá cho bàn: " + maBan);
+            throw new IllegalArgumentException(
+                    "Không có khoá cho bàn: " + maBan);
         }
+
         return khoaCuaBan;
     }
 }

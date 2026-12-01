@@ -1,0 +1,1068 @@
+=== KIEM THU HE THONG DAT CHO NHA HANG ===
+Thoi gian: 02/12/2026  0:37:56,06
+Muc tieu bien dich: Java 17 (--release 17)
+
+=== PHIEN BAN MOI TRUONG ===
+java version "25.0.2" 2026-01-20 LTS
+Java(TM) SE Runtime Environment (build 25.0.2+10-LTS-69)
+Java HotSpot(TM) 64-Bit Server VM (build 25.0.2+10-LTS-69, mixed mode, sharing)
+javac 25.0.2
+
+--- Lan chay thu 1/5 ---
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+Lỗi không lường trước, đóng kết nối khách: java.lang.IllegalStateException: lỗi giả lập trong xử lý lệnh
+[36m╷[0m
+[36m├─[0m [36mJUnit Platform Suite[0m [32m✔[0m
+[36m├─[0m [36mJUnit Jupiter[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoServiceTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayCaNgayTinhDungTyLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayKhungGioKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemTatCaHienThiKhungGioTheoThuTu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayHaiKhungGioBangHaiPhanBa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatKhungGioKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemKhungGioKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyHopLeTraVeThanhCongVaXoaDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayCaNgayChuaCoDatChoTraVeKhongPhanTram()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyHaiLanCungMaDatLanThuHaiThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatBanKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayCaNgayKhongCoKhungGioTraVeKhongPhanTram()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuySaiTenKhachTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemHienThiBanDaDuocDat()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyMaDatKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatVuotSucChuaTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatThamSoKhongHopLeTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThatBaiKhiLuuTepPhaiKhoiPhucDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThanhCongCoTheDatLaiBanNgayLapTuc()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatCungBanKhacKhungGioVanThanhCong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayGiamSauKhiHuyDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatSoKhachBangKhongTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThamSoKhongHopLeTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatThatBaiKhiLuuTepPhaiRollbackTrangThai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatBanDaBanTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayKhongCoBanTraVeKhongPhanTram()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemHienThiDungSucChuaVaTrangThaiBan()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemTatCaHienThiDungTyLeLapDayCaNgay()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemSapXepBanTheoMa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayMotKhungGioBangMotPhanBa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemKhungGioTonTaiHienThiDayDuBan()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatHopLeTraVeThanhCongVaLuuDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThanhCongPhaiCapNhatTep()[0m [32m✔[0m
+[36m│  │  └─[0m [34mdatThanhCongPhaiLuuDatChoVaoTep()[0m [32m✔[0m
+[36m│  ├─[0m [36mKhoaBanTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbanKhongCoTrongCauHinhThiBaoLoiRo()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdanhSachBanNullThiBaoLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcungBanLuonCungMotKhoa()[0m [32m✔[0m
+[36m│  │  └─[0m [34mhaiBanKhacNhauCoHaiKhoaKhacNhau()[0m [32m✔[0m
+[36m│  ├─[0m [36mKhoTrangThaiTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mchoPhepCungBanKhacKhungGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mchupDatChoTraVeBanSaoDocLap()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiDatBanKhongThuocCauHinh()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgoMaKhongTonTaiTraVeOptionalRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDatChoCoBanKhongConTrongCauHinhThiBaoLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdanhSachBanTraVeKhongChoPhepSua()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDatChoVuotSucChuaThiBaoLoiVaGiuTrangThaiCu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiTaoThanhCongVaSapXepKhungGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDuLieuKhongHopLeThiGiuNguyenTrangThaiCu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mchupDatChoTraVeDanhSachHienTai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiDatKhungGioKhongThuocCauHinh()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtapBanBanTraVeKhongChoPhepSua()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiDanhSachBanCoMaTrung()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msinhMaDatTheoThuTu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDatChoCoSucChuaBanThayDoiThiBaoLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mthemDatChoVaDanhDauBanBan()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDuLieuVaCapNhatBoDem()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDanhSachRongThiXoaTrangThaiCu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiDatTrungBanCungKhungGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtraVeDanhSachTatCaBan()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiThemDatChoTrungMa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkiemTraKhungGioTonTai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msinhMaDatKhongTrungKhiNhieuLuongCungGoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdanhSachKhungGioTraVeKhongChoPhepSua()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiTaoSetRongChoMoiKhungGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgoDatChoVaGiaiPhongBan()[0m [32m✔[0m
+[36m│  │  └─[0m [34mtimBanTheoMa()[0m [32m✔[0m
+[36m│  ├─[0m [36mCauHinhLoaderTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_DocDuLieuHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_SaiSoLuongCot_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_SaiSoLuongCot_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_SaiTieuDe_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_BoQuaDongTrong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_TepChiCoTieuDe_TraVeDanhSachRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_TepChiCoTieuDe_TraVeDanhSachRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_SaiTieuDe_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_SucChuaKhongPhaiSoNguyen_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_DuLieuKhongPhaiSoNguyen_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_DocDuLieuHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_TepKhongTonTai_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_GioNgoaiKhoang_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_SucChuaKhongHopLe_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  └─[0m [34mdocBan_TepKhongTonTai_NemLuuTruException()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoDongThoiTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhachDatCacBanKhacNhauCungGioDeuDuocVaKhongMatDuLieu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhaiMuoiKhachCungDatMotBanCungGioChiMotNguoiDuoc()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatVaHuyXenKeNhieuLuongRoiKhoSachVaXemKhongNemLoi()[0m [32m✔[0m
+[36m│  │  └─[0m [34mhaiMuoiKhachCungHuyMotMaDatChiMotNguoiDuoc()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoClientTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdongRongBoQuaKhongGuiLenServer()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mserverChuaChayThiBaoGonKhongNemLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mserverDongGiuaPhienThiThoatSach()[0m [32m✔[0m
+[36m│  │  └─[0m [34minPhanHoiDenEndKhongInEnd()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoServerNhieuKhachTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmuoiKhachGuiDongThoiMoiKhachNhanDungPhanHoiCuaMinh()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhachDangNhanRoiVanPhucVuDuocKhachKhac()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdungThiVongAcceptKetThucGon()[0m [32m✔[0m
+[36m│  │  └─[0m [34mloiTrongXuLyLenhChiDongKhachDoKhongSapServer()[0m [32m✔[0m
+[36m│  ├─[0m [36mKetQuaTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbanCungGiaTriThiBangNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mthanhCongGiuGiaTri()[0m [32m✔[0m
+[36m│  │  └─[0m [34mthatBaiGiuMaLoi()[0m [32m✔[0m
+[36m│  ├─[0m [36mLuuTruTrangThaiTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mconstructorTuChoiDuongDanNull()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mconstructorTuChoiDuongDanRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnapKhiTepChuaTonTaiThiTraVeDanhSachRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhaiLuongCungLuuThiTepCuoiCungVanHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mconstructorTuChoiDuongDanChiCoKhoangTrang()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuTuChoiDanhSachNull()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuMoiGhiDeDuLieuCu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuThanhCongTaoRaTepDuLieu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuDanhSachRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuTuChoiPhanTuNull()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnapTepBiHongThiNemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuVaNapLaiDanhSachDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnapDanhSachChuaPhanTuSaiKieuThiNemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnapDuLieuKhongPhaiDanhSachThiNemLuuTruException()[0m [32m✔[0m
+[36m│  │  └─[0m [34mduLieuCuVanConSauKhiLuuDanhSachKhongHopLe()[0m [32m✔[0m
+[36m│  ├─[0m [36mBanTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhacDuLieuThiEqualsFalse()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaChiCoKhoangTrangBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaBanKhacNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msucChuaKhacNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtaoBanHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msucChuaBang0BiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcungDuLieuThiHashCodeBangNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msucChuaAmBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaRongBiTuChoi()[0m [32m✔[0m
+[36m│  │  └─[0m [34mcungDuLieuThiEqualsTrue()[0m [32m✔[0m
+[36m│  ├─[0m [36mBoXuLyLenhTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThieuTen()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemThuaThamSo()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatThieuThamSo()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mlenhLa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatSoKhachKhongPhaiSo()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdongRong()[0m [32m✔[0m
+[36m│  │  └─[0m [34mxemGioKhongPhaiSo()[0m [32m✔[0m
+[36m│  ├─[0m [36mKhungGioTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgioBien0HopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgioCucTriBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgio24BiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgioGiuaHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mlonHonThiDuong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbienThapVaCao()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbangNhauThiKhong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgioAmBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtreeMapSapXepTheoGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msoSanhVoiNullNemNPE()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnhatQuanVoiEquals()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtreeMapGopKhoaTrung()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnhoHonThiAm()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdoiXung()[0m [32m✔[0m
+[36m│  │  └─[0m [34mgioBien23HopLe()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoServerTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtraLoiTungLenhDenEnd()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhachDongDotNgotKhongLamServerNemLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcongDangBanThiBaoRoVaKhongNemLoi()[0m [32m✔[0m
+[36m│  │  └─[0m [34mghepVoiBoXuLyLenhThat()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbanNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhungGioNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtaoDatChoHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtenKhachRongBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhacSoKhachThiEqualsFalse()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaDatRongBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcungDuLieuThiHashCodeBangNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msoKhachBang0BiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msoKhachVuotSucChuaVanDuocTao()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtenKhachChiCoKhoangTrangBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msoKhachAmBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtenKhachNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcungDuLieuThiEqualsTrue()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaDatNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  └─[0m [34mmaDatChiCoKhoangTrangBiTuChoi()[0m [32m✔[0m
+[36m│  └─[0m [36mBoXuLyLenhThanhCongTest[0m [32m✔[0m
+[36m│     ├─[0m [34mhuyHaiLanLanSauBaoDatKhongTonTai()[0m [32m✔[0m
+[36m│     ├─[0m [34mxemGioKhongTonTaiBaoLoi()[0m [32m✔[0m
+[36m│     ├─[0m [34mdatThanhCongTraMaDatVaEnd()[0m [32m✔[0m
+[36m│     ├─[0m [34mxemMotGioThayBanDaDatVaTyLeLapDay()[0m [32m✔[0m
+[36m│     ├─[0m [34mdatBanLaGioLaHoacQuaSucChua()[0m [32m✔[0m
+[36m│     ├─[0m [34mxemKhongThamSoLietKeTatCaKhungGioVaTyLeCaNgay()[0m [32m✔[0m
+[36m│     ├─[0m [34mdatTrungBanCungGioBiTuChoiNhungKhacGioThiDuoc()[0m [32m✔[0m
+[36m│     ├─[0m [34mlenhVietThuongVaThuaKhoangTrangVanChay()[0m [32m✔[0m
+[36m│     ├─[0m [34mhuyXongThiBanDuocDatLai()[0m [32m✔[0m
+[36m│     └─[0m [34mtenKhachNhieuTuDuocGiuNguyenVaHuyDungTen()[0m [32m✔[0m
+[36m└─[0m [36mJUnit Vintage[0m [32m✔[0m
+
+Test run finished after 2572 ms
+[        18 containers found      ]
+[         0 containers skipped    ]
+[        18 containers started    ]
+[         0 containers aborted    ]
+[        18 containers successful ]
+[         0 containers failed     ]
+[       171 tests found           ]
+[         0 tests skipped         ]
+[       171 tests started         ]
+[         0 tests aborted         ]
+[       171 tests successful      ]
+[         0 tests failed          ]
+
+
+--- Lan chay thu 2/5 ---
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+Lỗi không lường trước, đóng kết nối khách: java.lang.IllegalStateException: lỗi giả lập trong xử lý lệnh
+[36m╷[0m
+[36m├─[0m [36mJUnit Platform Suite[0m [32m✔[0m
+[36m├─[0m [36mJUnit Jupiter[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoServiceTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayCaNgayTinhDungTyLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayKhungGioKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemTatCaHienThiKhungGioTheoThuTu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayHaiKhungGioBangHaiPhanBa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatKhungGioKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemKhungGioKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyHopLeTraVeThanhCongVaXoaDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayCaNgayChuaCoDatChoTraVeKhongPhanTram()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyHaiLanCungMaDatLanThuHaiThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatBanKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayCaNgayKhongCoKhungGioTraVeKhongPhanTram()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuySaiTenKhachTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemHienThiBanDaDuocDat()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyMaDatKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatVuotSucChuaTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatThamSoKhongHopLeTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThatBaiKhiLuuTepPhaiKhoiPhucDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThanhCongCoTheDatLaiBanNgayLapTuc()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatCungBanKhacKhungGioVanThanhCong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayGiamSauKhiHuyDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatSoKhachBangKhongTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThamSoKhongHopLeTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatThatBaiKhiLuuTepPhaiRollbackTrangThai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatBanDaBanTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayKhongCoBanTraVeKhongPhanTram()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemHienThiDungSucChuaVaTrangThaiBan()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemTatCaHienThiDungTyLeLapDayCaNgay()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemSapXepBanTheoMa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayMotKhungGioBangMotPhanBa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemKhungGioTonTaiHienThiDayDuBan()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatHopLeTraVeThanhCongVaLuuDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThanhCongPhaiCapNhatTep()[0m [32m✔[0m
+[36m│  │  └─[0m [34mdatThanhCongPhaiLuuDatChoVaoTep()[0m [32m✔[0m
+[36m│  ├─[0m [36mKhoaBanTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbanKhongCoTrongCauHinhThiBaoLoiRo()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdanhSachBanNullThiBaoLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcungBanLuonCungMotKhoa()[0m [32m✔[0m
+[36m│  │  └─[0m [34mhaiBanKhacNhauCoHaiKhoaKhacNhau()[0m [32m✔[0m
+[36m│  ├─[0m [36mKhoTrangThaiTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mchoPhepCungBanKhacKhungGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mchupDatChoTraVeBanSaoDocLap()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiDatBanKhongThuocCauHinh()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgoMaKhongTonTaiTraVeOptionalRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDatChoCoBanKhongConTrongCauHinhThiBaoLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdanhSachBanTraVeKhongChoPhepSua()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDatChoVuotSucChuaThiBaoLoiVaGiuTrangThaiCu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiTaoThanhCongVaSapXepKhungGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDuLieuKhongHopLeThiGiuNguyenTrangThaiCu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mchupDatChoTraVeDanhSachHienTai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiDatKhungGioKhongThuocCauHinh()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtapBanBanTraVeKhongChoPhepSua()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiDanhSachBanCoMaTrung()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msinhMaDatTheoThuTu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDatChoCoSucChuaBanThayDoiThiBaoLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mthemDatChoVaDanhDauBanBan()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDuLieuVaCapNhatBoDem()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDanhSachRongThiXoaTrangThaiCu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiDatTrungBanCungKhungGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtraVeDanhSachTatCaBan()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiThemDatChoTrungMa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkiemTraKhungGioTonTai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msinhMaDatKhongTrungKhiNhieuLuongCungGoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdanhSachKhungGioTraVeKhongChoPhepSua()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiTaoSetRongChoMoiKhungGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgoDatChoVaGiaiPhongBan()[0m [32m✔[0m
+[36m│  │  └─[0m [34mtimBanTheoMa()[0m [32m✔[0m
+[36m│  ├─[0m [36mCauHinhLoaderTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_DocDuLieuHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_SaiSoLuongCot_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_SaiSoLuongCot_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_SaiTieuDe_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_BoQuaDongTrong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_TepChiCoTieuDe_TraVeDanhSachRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_TepChiCoTieuDe_TraVeDanhSachRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_SaiTieuDe_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_SucChuaKhongPhaiSoNguyen_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_DuLieuKhongPhaiSoNguyen_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_DocDuLieuHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_TepKhongTonTai_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_GioNgoaiKhoang_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_SucChuaKhongHopLe_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  └─[0m [34mdocBan_TepKhongTonTai_NemLuuTruException()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoDongThoiTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhachDatCacBanKhacNhauCungGioDeuDuocVaKhongMatDuLieu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhaiMuoiKhachCungDatMotBanCungGioChiMotNguoiDuoc()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatVaHuyXenKeNhieuLuongRoiKhoSachVaXemKhongNemLoi()[0m [32m✔[0m
+[36m│  │  └─[0m [34mhaiMuoiKhachCungHuyMotMaDatChiMotNguoiDuoc()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoClientTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdongRongBoQuaKhongGuiLenServer()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mserverChuaChayThiBaoGonKhongNemLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mserverDongGiuaPhienThiThoatSach()[0m [32m✔[0m
+[36m│  │  └─[0m [34minPhanHoiDenEndKhongInEnd()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoServerNhieuKhachTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmuoiKhachGuiDongThoiMoiKhachNhanDungPhanHoiCuaMinh()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhachDangNhanRoiVanPhucVuDuocKhachKhac()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdungThiVongAcceptKetThucGon()[0m [32m✔[0m
+[36m│  │  └─[0m [34mloiTrongXuLyLenhChiDongKhachDoKhongSapServer()[0m [32m✔[0m
+[36m│  ├─[0m [36mKetQuaTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbanCungGiaTriThiBangNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mthanhCongGiuGiaTri()[0m [32m✔[0m
+[36m│  │  └─[0m [34mthatBaiGiuMaLoi()[0m [32m✔[0m
+[36m│  ├─[0m [36mLuuTruTrangThaiTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mconstructorTuChoiDuongDanNull()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mconstructorTuChoiDuongDanRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnapKhiTepChuaTonTaiThiTraVeDanhSachRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhaiLuongCungLuuThiTepCuoiCungVanHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mconstructorTuChoiDuongDanChiCoKhoangTrang()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuTuChoiDanhSachNull()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuMoiGhiDeDuLieuCu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuThanhCongTaoRaTepDuLieu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuDanhSachRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuTuChoiPhanTuNull()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnapTepBiHongThiNemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuVaNapLaiDanhSachDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnapDanhSachChuaPhanTuSaiKieuThiNemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnapDuLieuKhongPhaiDanhSachThiNemLuuTruException()[0m [32m✔[0m
+[36m│  │  └─[0m [34mduLieuCuVanConSauKhiLuuDanhSachKhongHopLe()[0m [32m✔[0m
+[36m│  ├─[0m [36mBanTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhacDuLieuThiEqualsFalse()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaChiCoKhoangTrangBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaBanKhacNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msucChuaKhacNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtaoBanHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msucChuaBang0BiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcungDuLieuThiHashCodeBangNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msucChuaAmBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaRongBiTuChoi()[0m [32m✔[0m
+[36m│  │  └─[0m [34mcungDuLieuThiEqualsTrue()[0m [32m✔[0m
+[36m│  ├─[0m [36mBoXuLyLenhTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThieuTen()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemThuaThamSo()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatThieuThamSo()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mlenhLa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatSoKhachKhongPhaiSo()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdongRong()[0m [32m✔[0m
+[36m│  │  └─[0m [34mxemGioKhongPhaiSo()[0m [32m✔[0m
+[36m│  ├─[0m [36mKhungGioTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgioBien0HopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgioCucTriBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgio24BiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgioGiuaHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mlonHonThiDuong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbienThapVaCao()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbangNhauThiKhong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgioAmBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtreeMapSapXepTheoGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msoSanhVoiNullNemNPE()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnhatQuanVoiEquals()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtreeMapGopKhoaTrung()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnhoHonThiAm()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdoiXung()[0m [32m✔[0m
+[36m│  │  └─[0m [34mgioBien23HopLe()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoServerTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtraLoiTungLenhDenEnd()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhachDongDotNgotKhongLamServerNemLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcongDangBanThiBaoRoVaKhongNemLoi()[0m [32m✔[0m
+[36m│  │  └─[0m [34mghepVoiBoXuLyLenhThat()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbanNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhungGioNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtaoDatChoHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtenKhachRongBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhacSoKhachThiEqualsFalse()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaDatRongBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcungDuLieuThiHashCodeBangNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msoKhachBang0BiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msoKhachVuotSucChuaVanDuocTao()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtenKhachChiCoKhoangTrangBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msoKhachAmBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtenKhachNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcungDuLieuThiEqualsTrue()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaDatNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  └─[0m [34mmaDatChiCoKhoangTrangBiTuChoi()[0m [32m✔[0m
+[36m│  └─[0m [36mBoXuLyLenhThanhCongTest[0m [32m✔[0m
+[36m│     ├─[0m [34mhuyHaiLanLanSauBaoDatKhongTonTai()[0m [32m✔[0m
+[36m│     ├─[0m [34mxemGioKhongTonTaiBaoLoi()[0m [32m✔[0m
+[36m│     ├─[0m [34mdatThanhCongTraMaDatVaEnd()[0m [32m✔[0m
+[36m│     ├─[0m [34mxemMotGioThayBanDaDatVaTyLeLapDay()[0m [32m✔[0m
+[36m│     ├─[0m [34mdatBanLaGioLaHoacQuaSucChua()[0m [32m✔[0m
+[36m│     ├─[0m [34mxemKhongThamSoLietKeTatCaKhungGioVaTyLeCaNgay()[0m [32m✔[0m
+[36m│     ├─[0m [34mdatTrungBanCungGioBiTuChoiNhungKhacGioThiDuoc()[0m [32m✔[0m
+[36m│     ├─[0m [34mlenhVietThuongVaThuaKhoangTrangVanChay()[0m [32m✔[0m
+[36m│     ├─[0m [34mhuyXongThiBanDuocDatLai()[0m [32m✔[0m
+[36m│     └─[0m [34mtenKhachNhieuTuDuocGiuNguyenVaHuyDungTen()[0m [32m✔[0m
+[36m└─[0m [36mJUnit Vintage[0m [32m✔[0m
+
+Test run finished after 2670 ms
+[        18 containers found      ]
+[         0 containers skipped    ]
+[        18 containers started    ]
+[         0 containers aborted    ]
+[        18 containers successful ]
+[         0 containers failed     ]
+[       171 tests found           ]
+[         0 tests skipped         ]
+[       171 tests started         ]
+[         0 tests aborted         ]
+[       171 tests successful      ]
+[         0 tests failed          ]
+
+
+--- Lan chay thu 3/5 ---
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+Lỗi không lường trước, đóng kết nối khách: java.lang.IllegalStateException: lỗi giả lập trong xử lý lệnh
+Lỗi mạng với một khách: An established connection was aborted by the software in your host machine
+[36m╷[0m
+[36m├─[0m [36mJUnit Platform Suite[0m [32m✔[0m
+[36m├─[0m [36mJUnit Jupiter[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoServiceTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayCaNgayTinhDungTyLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayKhungGioKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemTatCaHienThiKhungGioTheoThuTu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayHaiKhungGioBangHaiPhanBa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatKhungGioKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemKhungGioKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyHopLeTraVeThanhCongVaXoaDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayCaNgayChuaCoDatChoTraVeKhongPhanTram()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyHaiLanCungMaDatLanThuHaiThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatBanKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayCaNgayKhongCoKhungGioTraVeKhongPhanTram()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuySaiTenKhachTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemHienThiBanDaDuocDat()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyMaDatKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatVuotSucChuaTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatThamSoKhongHopLeTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThatBaiKhiLuuTepPhaiKhoiPhucDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThanhCongCoTheDatLaiBanNgayLapTuc()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatCungBanKhacKhungGioVanThanhCong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayGiamSauKhiHuyDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatSoKhachBangKhongTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThamSoKhongHopLeTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatThatBaiKhiLuuTepPhaiRollbackTrangThai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatBanDaBanTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayKhongCoBanTraVeKhongPhanTram()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemHienThiDungSucChuaVaTrangThaiBan()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemTatCaHienThiDungTyLeLapDayCaNgay()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemSapXepBanTheoMa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayMotKhungGioBangMotPhanBa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemKhungGioTonTaiHienThiDayDuBan()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatHopLeTraVeThanhCongVaLuuDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThanhCongPhaiCapNhatTep()[0m [32m✔[0m
+[36m│  │  └─[0m [34mdatThanhCongPhaiLuuDatChoVaoTep()[0m [32m✔[0m
+[36m│  ├─[0m [36mKhoaBanTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbanKhongCoTrongCauHinhThiBaoLoiRo()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdanhSachBanNullThiBaoLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcungBanLuonCungMotKhoa()[0m [32m✔[0m
+[36m│  │  └─[0m [34mhaiBanKhacNhauCoHaiKhoaKhacNhau()[0m [32m✔[0m
+[36m│  ├─[0m [36mKhoTrangThaiTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mchoPhepCungBanKhacKhungGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mchupDatChoTraVeBanSaoDocLap()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiDatBanKhongThuocCauHinh()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgoMaKhongTonTaiTraVeOptionalRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDatChoCoBanKhongConTrongCauHinhThiBaoLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdanhSachBanTraVeKhongChoPhepSua()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDatChoVuotSucChuaThiBaoLoiVaGiuTrangThaiCu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiTaoThanhCongVaSapXepKhungGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDuLieuKhongHopLeThiGiuNguyenTrangThaiCu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mchupDatChoTraVeDanhSachHienTai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiDatKhungGioKhongThuocCauHinh()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtapBanBanTraVeKhongChoPhepSua()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiDanhSachBanCoMaTrung()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msinhMaDatTheoThuTu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDatChoCoSucChuaBanThayDoiThiBaoLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mthemDatChoVaDanhDauBanBan()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDuLieuVaCapNhatBoDem()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDanhSachRongThiXoaTrangThaiCu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiDatTrungBanCungKhungGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtraVeDanhSachTatCaBan()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiThemDatChoTrungMa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkiemTraKhungGioTonTai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msinhMaDatKhongTrungKhiNhieuLuongCungGoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdanhSachKhungGioTraVeKhongChoPhepSua()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiTaoSetRongChoMoiKhungGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgoDatChoVaGiaiPhongBan()[0m [32m✔[0m
+[36m│  │  └─[0m [34mtimBanTheoMa()[0m [32m✔[0m
+[36m│  ├─[0m [36mCauHinhLoaderTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_DocDuLieuHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_SaiSoLuongCot_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_SaiSoLuongCot_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_SaiTieuDe_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_BoQuaDongTrong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_TepChiCoTieuDe_TraVeDanhSachRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_TepChiCoTieuDe_TraVeDanhSachRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_SaiTieuDe_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_SucChuaKhongPhaiSoNguyen_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_DuLieuKhongPhaiSoNguyen_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_DocDuLieuHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_TepKhongTonTai_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_GioNgoaiKhoang_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_SucChuaKhongHopLe_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  └─[0m [34mdocBan_TepKhongTonTai_NemLuuTruException()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoDongThoiTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhachDatCacBanKhacNhauCungGioDeuDuocVaKhongMatDuLieu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhaiMuoiKhachCungDatMotBanCungGioChiMotNguoiDuoc()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatVaHuyXenKeNhieuLuongRoiKhoSachVaXemKhongNemLoi()[0m [32m✔[0m
+[36m│  │  └─[0m [34mhaiMuoiKhachCungHuyMotMaDatChiMotNguoiDuoc()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoClientTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdongRongBoQuaKhongGuiLenServer()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mserverChuaChayThiBaoGonKhongNemLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mserverDongGiuaPhienThiThoatSach()[0m [32m✔[0m
+[36m│  │  └─[0m [34minPhanHoiDenEndKhongInEnd()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoServerNhieuKhachTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmuoiKhachGuiDongThoiMoiKhachNhanDungPhanHoiCuaMinh()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhachDangNhanRoiVanPhucVuDuocKhachKhac()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdungThiVongAcceptKetThucGon()[0m [32m✔[0m
+[36m│  │  └─[0m [34mloiTrongXuLyLenhChiDongKhachDoKhongSapServer()[0m [32m✔[0m
+[36m│  ├─[0m [36mKetQuaTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbanCungGiaTriThiBangNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mthanhCongGiuGiaTri()[0m [32m✔[0m
+[36m│  │  └─[0m [34mthatBaiGiuMaLoi()[0m [32m✔[0m
+[36m│  ├─[0m [36mLuuTruTrangThaiTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mconstructorTuChoiDuongDanNull()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mconstructorTuChoiDuongDanRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnapKhiTepChuaTonTaiThiTraVeDanhSachRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhaiLuongCungLuuThiTepCuoiCungVanHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mconstructorTuChoiDuongDanChiCoKhoangTrang()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuTuChoiDanhSachNull()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuMoiGhiDeDuLieuCu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuThanhCongTaoRaTepDuLieu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuDanhSachRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuTuChoiPhanTuNull()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnapTepBiHongThiNemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuVaNapLaiDanhSachDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnapDanhSachChuaPhanTuSaiKieuThiNemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnapDuLieuKhongPhaiDanhSachThiNemLuuTruException()[0m [32m✔[0m
+[36m│  │  └─[0m [34mduLieuCuVanConSauKhiLuuDanhSachKhongHopLe()[0m [32m✔[0m
+[36m│  ├─[0m [36mBanTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhacDuLieuThiEqualsFalse()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaChiCoKhoangTrangBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaBanKhacNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msucChuaKhacNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtaoBanHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msucChuaBang0BiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcungDuLieuThiHashCodeBangNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msucChuaAmBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaRongBiTuChoi()[0m [32m✔[0m
+[36m│  │  └─[0m [34mcungDuLieuThiEqualsTrue()[0m [32m✔[0m
+[36m│  ├─[0m [36mBoXuLyLenhTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThieuTen()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemThuaThamSo()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatThieuThamSo()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mlenhLa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatSoKhachKhongPhaiSo()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdongRong()[0m [32m✔[0m
+[36m│  │  └─[0m [34mxemGioKhongPhaiSo()[0m [32m✔[0m
+[36m│  ├─[0m [36mKhungGioTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgioBien0HopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgioCucTriBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgio24BiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgioGiuaHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mlonHonThiDuong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbienThapVaCao()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbangNhauThiKhong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgioAmBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtreeMapSapXepTheoGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msoSanhVoiNullNemNPE()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnhatQuanVoiEquals()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtreeMapGopKhoaTrung()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnhoHonThiAm()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdoiXung()[0m [32m✔[0m
+[36m│  │  └─[0m [34mgioBien23HopLe()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoServerTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtraLoiTungLenhDenEnd()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhachDongDotNgotKhongLamServerNemLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcongDangBanThiBaoRoVaKhongNemLoi()[0m [32m✔[0m
+[36m│  │  └─[0m [34mghepVoiBoXuLyLenhThat()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbanNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhungGioNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtaoDatChoHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtenKhachRongBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhacSoKhachThiEqualsFalse()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaDatRongBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcungDuLieuThiHashCodeBangNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msoKhachBang0BiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msoKhachVuotSucChuaVanDuocTao()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtenKhachChiCoKhoangTrangBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msoKhachAmBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtenKhachNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcungDuLieuThiEqualsTrue()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaDatNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  └─[0m [34mmaDatChiCoKhoangTrangBiTuChoi()[0m [32m✔[0m
+[36m│  └─[0m [36mBoXuLyLenhThanhCongTest[0m [32m✔[0m
+[36m│     ├─[0m [34mhuyHaiLanLanSauBaoDatKhongTonTai()[0m [32m✔[0m
+[36m│     ├─[0m [34mxemGioKhongTonTaiBaoLoi()[0m [32m✔[0m
+[36m│     ├─[0m [34mdatThanhCongTraMaDatVaEnd()[0m [32m✔[0m
+[36m│     ├─[0m [34mxemMotGioThayBanDaDatVaTyLeLapDay()[0m [32m✔[0m
+[36m│     ├─[0m [34mdatBanLaGioLaHoacQuaSucChua()[0m [32m✔[0m
+[36m│     ├─[0m [34mxemKhongThamSoLietKeTatCaKhungGioVaTyLeCaNgay()[0m [32m✔[0m
+[36m│     ├─[0m [34mdatTrungBanCungGioBiTuChoiNhungKhacGioThiDuoc()[0m [32m✔[0m
+[36m│     ├─[0m [34mlenhVietThuongVaThuaKhoangTrangVanChay()[0m [32m✔[0m
+[36m│     ├─[0m [34mhuyXongThiBanDuocDatLai()[0m [32m✔[0m
+[36m│     └─[0m [34mtenKhachNhieuTuDuocGiuNguyenVaHuyDungTen()[0m [32m✔[0m
+[36m└─[0m [36mJUnit Vintage[0m [32m✔[0m
+
+Test run finished after 2548 ms
+[        18 containers found      ]
+[         0 containers skipped    ]
+[        18 containers started    ]
+[         0 containers aborted    ]
+[        18 containers successful ]
+[         0 containers failed     ]
+[       171 tests found           ]
+[         0 tests skipped         ]
+[       171 tests started         ]
+[         0 tests aborted         ]
+[       171 tests successful      ]
+[         0 tests failed          ]
+
+
+--- Lan chay thu 4/5 ---
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+Lỗi không lường trước, đóng kết nối khách: java.lang.IllegalStateException: lỗi giả lập trong xử lý lệnh
+[36m╷[0m
+[36m├─[0m [36mJUnit Platform Suite[0m [32m✔[0m
+[36m├─[0m [36mJUnit Jupiter[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoServiceTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayCaNgayTinhDungTyLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayKhungGioKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemTatCaHienThiKhungGioTheoThuTu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayHaiKhungGioBangHaiPhanBa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatKhungGioKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemKhungGioKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyHopLeTraVeThanhCongVaXoaDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayCaNgayChuaCoDatChoTraVeKhongPhanTram()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyHaiLanCungMaDatLanThuHaiThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatBanKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayCaNgayKhongCoKhungGioTraVeKhongPhanTram()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuySaiTenKhachTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemHienThiBanDaDuocDat()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyMaDatKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatVuotSucChuaTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatThamSoKhongHopLeTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThatBaiKhiLuuTepPhaiKhoiPhucDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThanhCongCoTheDatLaiBanNgayLapTuc()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatCungBanKhacKhungGioVanThanhCong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayGiamSauKhiHuyDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatSoKhachBangKhongTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThamSoKhongHopLeTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatThatBaiKhiLuuTepPhaiRollbackTrangThai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatBanDaBanTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayKhongCoBanTraVeKhongPhanTram()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemHienThiDungSucChuaVaTrangThaiBan()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemTatCaHienThiDungTyLeLapDayCaNgay()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemSapXepBanTheoMa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayMotKhungGioBangMotPhanBa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemKhungGioTonTaiHienThiDayDuBan()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatHopLeTraVeThanhCongVaLuuDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThanhCongPhaiCapNhatTep()[0m [32m✔[0m
+[36m│  │  └─[0m [34mdatThanhCongPhaiLuuDatChoVaoTep()[0m [32m✔[0m
+[36m│  ├─[0m [36mKhoaBanTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbanKhongCoTrongCauHinhThiBaoLoiRo()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdanhSachBanNullThiBaoLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcungBanLuonCungMotKhoa()[0m [32m✔[0m
+[36m│  │  └─[0m [34mhaiBanKhacNhauCoHaiKhoaKhacNhau()[0m [32m✔[0m
+[36m│  ├─[0m [36mKhoTrangThaiTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mchoPhepCungBanKhacKhungGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mchupDatChoTraVeBanSaoDocLap()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiDatBanKhongThuocCauHinh()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgoMaKhongTonTaiTraVeOptionalRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDatChoCoBanKhongConTrongCauHinhThiBaoLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdanhSachBanTraVeKhongChoPhepSua()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDatChoVuotSucChuaThiBaoLoiVaGiuTrangThaiCu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiTaoThanhCongVaSapXepKhungGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDuLieuKhongHopLeThiGiuNguyenTrangThaiCu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mchupDatChoTraVeDanhSachHienTai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiDatKhungGioKhongThuocCauHinh()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtapBanBanTraVeKhongChoPhepSua()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiDanhSachBanCoMaTrung()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msinhMaDatTheoThuTu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDatChoCoSucChuaBanThayDoiThiBaoLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mthemDatChoVaDanhDauBanBan()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDuLieuVaCapNhatBoDem()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDanhSachRongThiXoaTrangThaiCu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiDatTrungBanCungKhungGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtraVeDanhSachTatCaBan()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiThemDatChoTrungMa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkiemTraKhungGioTonTai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msinhMaDatKhongTrungKhiNhieuLuongCungGoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdanhSachKhungGioTraVeKhongChoPhepSua()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiTaoSetRongChoMoiKhungGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgoDatChoVaGiaiPhongBan()[0m [32m✔[0m
+[36m│  │  └─[0m [34mtimBanTheoMa()[0m [32m✔[0m
+[36m│  ├─[0m [36mCauHinhLoaderTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_DocDuLieuHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_SaiSoLuongCot_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_SaiSoLuongCot_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_SaiTieuDe_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_BoQuaDongTrong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_TepChiCoTieuDe_TraVeDanhSachRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_TepChiCoTieuDe_TraVeDanhSachRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_SaiTieuDe_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_SucChuaKhongPhaiSoNguyen_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_DuLieuKhongPhaiSoNguyen_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_DocDuLieuHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_TepKhongTonTai_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_GioNgoaiKhoang_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_SucChuaKhongHopLe_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  └─[0m [34mdocBan_TepKhongTonTai_NemLuuTruException()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoDongThoiTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhachDatCacBanKhacNhauCungGioDeuDuocVaKhongMatDuLieu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhaiMuoiKhachCungDatMotBanCungGioChiMotNguoiDuoc()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatVaHuyXenKeNhieuLuongRoiKhoSachVaXemKhongNemLoi()[0m [32m✔[0m
+[36m│  │  └─[0m [34mhaiMuoiKhachCungHuyMotMaDatChiMotNguoiDuoc()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoClientTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdongRongBoQuaKhongGuiLenServer()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mserverChuaChayThiBaoGonKhongNemLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mserverDongGiuaPhienThiThoatSach()[0m [32m✔[0m
+[36m│  │  └─[0m [34minPhanHoiDenEndKhongInEnd()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoServerNhieuKhachTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmuoiKhachGuiDongThoiMoiKhachNhanDungPhanHoiCuaMinh()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhachDangNhanRoiVanPhucVuDuocKhachKhac()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdungThiVongAcceptKetThucGon()[0m [32m✔[0m
+[36m│  │  └─[0m [34mloiTrongXuLyLenhChiDongKhachDoKhongSapServer()[0m [32m✔[0m
+[36m│  ├─[0m [36mKetQuaTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbanCungGiaTriThiBangNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mthanhCongGiuGiaTri()[0m [32m✔[0m
+[36m│  │  └─[0m [34mthatBaiGiuMaLoi()[0m [32m✔[0m
+[36m│  ├─[0m [36mLuuTruTrangThaiTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mconstructorTuChoiDuongDanNull()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mconstructorTuChoiDuongDanRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnapKhiTepChuaTonTaiThiTraVeDanhSachRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhaiLuongCungLuuThiTepCuoiCungVanHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mconstructorTuChoiDuongDanChiCoKhoangTrang()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuTuChoiDanhSachNull()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuMoiGhiDeDuLieuCu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuThanhCongTaoRaTepDuLieu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuDanhSachRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuTuChoiPhanTuNull()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnapTepBiHongThiNemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuVaNapLaiDanhSachDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnapDanhSachChuaPhanTuSaiKieuThiNemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnapDuLieuKhongPhaiDanhSachThiNemLuuTruException()[0m [32m✔[0m
+[36m│  │  └─[0m [34mduLieuCuVanConSauKhiLuuDanhSachKhongHopLe()[0m [32m✔[0m
+[36m│  ├─[0m [36mBanTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhacDuLieuThiEqualsFalse()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaChiCoKhoangTrangBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaBanKhacNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msucChuaKhacNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtaoBanHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msucChuaBang0BiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcungDuLieuThiHashCodeBangNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msucChuaAmBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaRongBiTuChoi()[0m [32m✔[0m
+[36m│  │  └─[0m [34mcungDuLieuThiEqualsTrue()[0m [32m✔[0m
+[36m│  ├─[0m [36mBoXuLyLenhTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThieuTen()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemThuaThamSo()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatThieuThamSo()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mlenhLa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatSoKhachKhongPhaiSo()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdongRong()[0m [32m✔[0m
+[36m│  │  └─[0m [34mxemGioKhongPhaiSo()[0m [32m✔[0m
+[36m│  ├─[0m [36mKhungGioTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgioBien0HopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgioCucTriBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgio24BiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgioGiuaHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mlonHonThiDuong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbienThapVaCao()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbangNhauThiKhong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgioAmBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtreeMapSapXepTheoGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msoSanhVoiNullNemNPE()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnhatQuanVoiEquals()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtreeMapGopKhoaTrung()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnhoHonThiAm()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdoiXung()[0m [32m✔[0m
+[36m│  │  └─[0m [34mgioBien23HopLe()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoServerTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtraLoiTungLenhDenEnd()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhachDongDotNgotKhongLamServerNemLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcongDangBanThiBaoRoVaKhongNemLoi()[0m [32m✔[0m
+[36m│  │  └─[0m [34mghepVoiBoXuLyLenhThat()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbanNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhungGioNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtaoDatChoHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtenKhachRongBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhacSoKhachThiEqualsFalse()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaDatRongBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcungDuLieuThiHashCodeBangNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msoKhachBang0BiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msoKhachVuotSucChuaVanDuocTao()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtenKhachChiCoKhoangTrangBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msoKhachAmBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtenKhachNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcungDuLieuThiEqualsTrue()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaDatNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  └─[0m [34mmaDatChiCoKhoangTrangBiTuChoi()[0m [32m✔[0m
+[36m│  └─[0m [36mBoXuLyLenhThanhCongTest[0m [32m✔[0m
+[36m│     ├─[0m [34mhuyHaiLanLanSauBaoDatKhongTonTai()[0m [32m✔[0m
+[36m│     ├─[0m [34mxemGioKhongTonTaiBaoLoi()[0m [32m✔[0m
+[36m│     ├─[0m [34mdatThanhCongTraMaDatVaEnd()[0m [32m✔[0m
+[36m│     ├─[0m [34mxemMotGioThayBanDaDatVaTyLeLapDay()[0m [32m✔[0m
+[36m│     ├─[0m [34mdatBanLaGioLaHoacQuaSucChua()[0m [32m✔[0m
+[36m│     ├─[0m [34mxemKhongThamSoLietKeTatCaKhungGioVaTyLeCaNgay()[0m [32m✔[0m
+[36m│     ├─[0m [34mdatTrungBanCungGioBiTuChoiNhungKhacGioThiDuoc()[0m [32m✔[0m
+[36m│     ├─[0m [34mlenhVietThuongVaThuaKhoangTrangVanChay()[0m [32m✔[0m
+[36m│     ├─[0m [34mhuyXongThiBanDuocDatLai()[0m [32m✔[0m
+[36m│     └─[0m [34mtenKhachNhieuTuDuocGiuNguyenVaHuyDungTen()[0m [32m✔[0m
+[36m└─[0m [36mJUnit Vintage[0m [32m✔[0m
+
+Test run finished after 2674 ms
+[        18 containers found      ]
+[         0 containers skipped    ]
+[        18 containers started    ]
+[         0 containers aborted    ]
+[        18 containers successful ]
+[         0 containers failed     ]
+[       171 tests found           ]
+[         0 tests skipped         ]
+[       171 tests started         ]
+[         0 tests aborted         ]
+[       171 tests successful      ]
+[         0 tests failed          ]
+
+
+--- Lan chay thu 5/5 ---
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+Lỗi không lường trước, đóng kết nối khách: java.lang.IllegalStateException: lỗi giả lập trong xử lý lệnh
+[36m╷[0m
+[36m├─[0m [36mJUnit Platform Suite[0m [32m✔[0m
+[36m├─[0m [36mJUnit Jupiter[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoServiceTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayCaNgayTinhDungTyLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayKhungGioKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemTatCaHienThiKhungGioTheoThuTu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayHaiKhungGioBangHaiPhanBa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatKhungGioKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemKhungGioKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyHopLeTraVeThanhCongVaXoaDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayCaNgayChuaCoDatChoTraVeKhongPhanTram()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyHaiLanCungMaDatLanThuHaiThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatBanKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayCaNgayKhongCoKhungGioTraVeKhongPhanTram()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuySaiTenKhachTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemHienThiBanDaDuocDat()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyMaDatKhongTonTaiTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatVuotSucChuaTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatThamSoKhongHopLeTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThatBaiKhiLuuTepPhaiKhoiPhucDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThanhCongCoTheDatLaiBanNgayLapTuc()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatCungBanKhacKhungGioVanThanhCong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayGiamSauKhiHuyDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatSoKhachBangKhongTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThamSoKhongHopLeTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatThatBaiKhiLuuTepPhaiRollbackTrangThai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatBanDaBanTraVeThatBai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayKhongCoBanTraVeKhongPhanTram()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemHienThiDungSucChuaVaTrangThaiBan()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemTatCaHienThiDungTyLeLapDayCaNgay()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemSapXepBanTheoMa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtyLeLapDayMotKhungGioBangMotPhanBa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemKhungGioTonTaiHienThiDayDuBan()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatHopLeTraVeThanhCongVaLuuDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThanhCongPhaiCapNhatTep()[0m [32m✔[0m
+[36m│  │  └─[0m [34mdatThanhCongPhaiLuuDatChoVaoTep()[0m [32m✔[0m
+[36m│  ├─[0m [36mKhoaBanTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbanKhongCoTrongCauHinhThiBaoLoiRo()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdanhSachBanNullThiBaoLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcungBanLuonCungMotKhoa()[0m [32m✔[0m
+[36m│  │  └─[0m [34mhaiBanKhacNhauCoHaiKhoaKhacNhau()[0m [32m✔[0m
+[36m│  ├─[0m [36mKhoTrangThaiTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mchoPhepCungBanKhacKhungGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mchupDatChoTraVeBanSaoDocLap()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiDatBanKhongThuocCauHinh()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgoMaKhongTonTaiTraVeOptionalRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDatChoCoBanKhongConTrongCauHinhThiBaoLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdanhSachBanTraVeKhongChoPhepSua()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDatChoVuotSucChuaThiBaoLoiVaGiuTrangThaiCu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiTaoThanhCongVaSapXepKhungGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDuLieuKhongHopLeThiGiuNguyenTrangThaiCu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mchupDatChoTraVeDanhSachHienTai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiDatKhungGioKhongThuocCauHinh()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtapBanBanTraVeKhongChoPhepSua()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiDanhSachBanCoMaTrung()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msinhMaDatTheoThuTu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDatChoCoSucChuaBanThayDoiThiBaoLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mthemDatChoVaDanhDauBanBan()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDuLieuVaCapNhatBoDem()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiPhucDanhSachRongThiXoaTrangThaiCu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiDatTrungBanCungKhungGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtraVeDanhSachTatCaBan()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtuChoiThemDatChoTrungMa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkiemTraKhungGioTonTai()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msinhMaDatKhongTrungKhiNhieuLuongCungGoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdanhSachKhungGioTraVeKhongChoPhepSua()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhoiTaoSetRongChoMoiKhungGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgoDatChoVaGiaiPhongBan()[0m [32m✔[0m
+[36m│  │  └─[0m [34mtimBanTheoMa()[0m [32m✔[0m
+[36m│  ├─[0m [36mCauHinhLoaderTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_DocDuLieuHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_SaiSoLuongCot_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_SaiSoLuongCot_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_SaiTieuDe_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_BoQuaDongTrong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_TepChiCoTieuDe_TraVeDanhSachRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_TepChiCoTieuDe_TraVeDanhSachRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_SaiTieuDe_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_SucChuaKhongPhaiSoNguyen_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_DuLieuKhongPhaiSoNguyen_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_DocDuLieuHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_TepKhongTonTai_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocKhungGio_GioNgoaiKhoang_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdocBan_SucChuaKhongHopLe_NemLuuTruException()[0m [32m✔[0m
+[36m│  │  └─[0m [34mdocBan_TepKhongTonTai_NemLuuTruException()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoDongThoiTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhachDatCacBanKhacNhauCungGioDeuDuocVaKhongMatDuLieu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhaiMuoiKhachCungDatMotBanCungGioChiMotNguoiDuoc()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatVaHuyXenKeNhieuLuongRoiKhoSachVaXemKhongNemLoi()[0m [32m✔[0m
+[36m│  │  └─[0m [34mhaiMuoiKhachCungHuyMotMaDatChiMotNguoiDuoc()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoClientTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdongRongBoQuaKhongGuiLenServer()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mserverChuaChayThiBaoGonKhongNemLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mserverDongGiuaPhienThiThoatSach()[0m [32m✔[0m
+[36m│  │  └─[0m [34minPhanHoiDenEndKhongInEnd()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoServerNhieuKhachTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmuoiKhachGuiDongThoiMoiKhachNhanDungPhanHoiCuaMinh()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhachDangNhanRoiVanPhucVuDuocKhachKhac()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdungThiVongAcceptKetThucGon()[0m [32m✔[0m
+[36m│  │  └─[0m [34mloiTrongXuLyLenhChiDongKhachDoKhongSapServer()[0m [32m✔[0m
+[36m│  ├─[0m [36mKetQuaTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbanCungGiaTriThiBangNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mthanhCongGiuGiaTri()[0m [32m✔[0m
+[36m│  │  └─[0m [34mthatBaiGiuMaLoi()[0m [32m✔[0m
+[36m│  ├─[0m [36mLuuTruTrangThaiTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mconstructorTuChoiDuongDanNull()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mconstructorTuChoiDuongDanRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnapKhiTepChuaTonTaiThiTraVeDanhSachRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhaiLuongCungLuuThiTepCuoiCungVanHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mconstructorTuChoiDuongDanChiCoKhoangTrang()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuTuChoiDanhSachNull()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuMoiGhiDeDuLieuCu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuThanhCongTaoRaTepDuLieu()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuDanhSachRong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuTuChoiPhanTuNull()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnapTepBiHongThiNemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mluuVaNapLaiDanhSachDatCho()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnapDanhSachChuaPhanTuSaiKieuThiNemLuuTruException()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnapDuLieuKhongPhaiDanhSachThiNemLuuTruException()[0m [32m✔[0m
+[36m│  │  └─[0m [34mduLieuCuVanConSauKhiLuuDanhSachKhongHopLe()[0m [32m✔[0m
+[36m│  ├─[0m [36mBanTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhacDuLieuThiEqualsFalse()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaChiCoKhoangTrangBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaBanKhacNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msucChuaKhacNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtaoBanHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msucChuaBang0BiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcungDuLieuThiHashCodeBangNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msucChuaAmBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaRongBiTuChoi()[0m [32m✔[0m
+[36m│  │  └─[0m [34mcungDuLieuThiEqualsTrue()[0m [32m✔[0m
+[36m│  ├─[0m [36mBoXuLyLenhTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mhuyThieuTen()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mxemThuaThamSo()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatThieuThamSo()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mlenhLa()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdatSoKhachKhongPhaiSo()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdongRong()[0m [32m✔[0m
+[36m│  │  └─[0m [34mxemGioKhongPhaiSo()[0m [32m✔[0m
+[36m│  ├─[0m [36mKhungGioTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgioBien0HopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgioCucTriBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgio24BiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgioGiuaHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mlonHonThiDuong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbienThapVaCao()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbangNhauThiKhong()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mgioAmBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtreeMapSapXepTheoGio()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msoSanhVoiNullNemNPE()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnhatQuanVoiEquals()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtreeMapGopKhoaTrung()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mnhoHonThiAm()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mdoiXung()[0m [32m✔[0m
+[36m│  │  └─[0m [34mgioBien23HopLe()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoServerTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtraLoiTungLenhDenEnd()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhachDongDotNgotKhongLamServerNemLoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcongDangBanThiBaoRoVaKhongNemLoi()[0m [32m✔[0m
+[36m│  │  └─[0m [34mghepVoiBoXuLyLenhThat()[0m [32m✔[0m
+[36m│  ├─[0m [36mDatChoTest[0m [32m✔[0m
+[36m│  │  ├─[0m [34mbanNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhungGioNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtaoDatChoHopLe()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtenKhachRongBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mkhacSoKhachThiEqualsFalse()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaDatRongBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcungDuLieuThiHashCodeBangNhau()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msoKhachBang0BiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msoKhachVuotSucChuaVanDuocTao()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtenKhachChiCoKhoangTrangBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34msoKhachAmBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mtenKhachNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mcungDuLieuThiEqualsTrue()[0m [32m✔[0m
+[36m│  │  ├─[0m [34mmaDatNullBiTuChoi()[0m [32m✔[0m
+[36m│  │  └─[0m [34mmaDatChiCoKhoangTrangBiTuChoi()[0m [32m✔[0m
+[36m│  └─[0m [36mBoXuLyLenhThanhCongTest[0m [32m✔[0m
+[36m│     ├─[0m [34mhuyHaiLanLanSauBaoDatKhongTonTai()[0m [32m✔[0m
+[36m│     ├─[0m [34mxemGioKhongTonTaiBaoLoi()[0m [32m✔[0m
+[36m│     ├─[0m [34mdatThanhCongTraMaDatVaEnd()[0m [32m✔[0m
+[36m│     ├─[0m [34mxemMotGioThayBanDaDatVaTyLeLapDay()[0m [32m✔[0m
+[36m│     ├─[0m [34mdatBanLaGioLaHoacQuaSucChua()[0m [32m✔[0m
+[36m│     ├─[0m [34mxemKhongThamSoLietKeTatCaKhungGioVaTyLeCaNgay()[0m [32m✔[0m
+[36m│     ├─[0m [34mdatTrungBanCungGioBiTuChoiNhungKhacGioThiDuoc()[0m [32m✔[0m
+[36m│     ├─[0m [34mlenhVietThuongVaThuaKhoangTrangVanChay()[0m [32m✔[0m
+[36m│     ├─[0m [34mhuyXongThiBanDuocDatLai()[0m [32m✔[0m
+[36m│     └─[0m [34mtenKhachNhieuTuDuocGiuNguyenVaHuyDungTen()[0m [32m✔[0m
+[36m└─[0m [36mJUnit Vintage[0m [32m✔[0m
+
+Test run finished after 2515 ms
+[        18 containers found      ]
+[         0 containers skipped    ]
+[        18 containers started    ]
+[         0 containers aborted    ]
+[        18 containers successful ]
+[         0 containers failed     ]
+[       171 tests found           ]
+[         0 tests skipped         ]
+[       171 tests started         ]
+[         0 tests aborted         ]
+[       171 tests successful      ]
+[         0 tests failed          ]
+
+
+=== KET LUAN ===
+DAT: Ca 5 lan chay test deu thanh cong.
