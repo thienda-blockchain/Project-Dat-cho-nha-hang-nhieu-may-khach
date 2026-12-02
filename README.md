@@ -1,153 +1,465 @@
-# Đ38: Đặt chỗ nhà hàng nhiều máy khách
+# ĐỀ 38 – ĐẶT CHỖ NHÀ HÀNG NHIỀU MÁY KHÁCH
 
-Bài tập lớn học phần AJP201 – Lập trình Java nâng cao (Khoa CNTT, ĐH Kiến trúc Đà Nẵng).
+**Học phần:** AJP201 – Lập trình Java nâng cao
+**Trường:** Đại học Kiến trúc Đà Nẵng
+**Đề tài:** Đặt chỗ nhà hàng nhiều máy khách
 
-Ứng dụng mạng TCP: một máy chủ đa luồng cho nhiều khách cùng xem, đặt và huỷ bàn theo khung giờ. Hai khách đặt cùng một bàn cùng một giờ thì chỉ một người được. Lệnh: `XEM`, `DAT`, `HUY`.
+## 1. Giới thiệu dự án
 
-- Đề bài: đề 38 (Nhóm E) trong `de-tai-45.pdf` của học phần.
-- Bảng chức năng: [docs/danh-sach-chuc-nang.md](docs/danh-sach-chuc-nang.md).
-- Sơ đồ (phân rã, kiến trúc tầng, lớp, tuần tự, lưu đồ): [docs/so-do/](docs/so-do/).
-- Java 21, chỉ thư viện chuẩn; thêm JUnit 5 (jar trong `lib/`), chỉ dùng cho test.
+Đề tài xây dựng ứng dụng đặt chỗ nhà hàng theo mô hình Client–Server sử dụng giao thức TCP.
 
-**Tình trạng:** mới có bộ khung. Các lớp đã khai báo trường và chữ ký hàm; thân hàm ném `UnsupportedOperationException("CN-xx: chưa cài đặt")`, với CN-xx là mã chức năng trong bảng.
+Hệ thống cho phép nhiều máy khách kết nối đồng thời đến một máy chủ để xem tình trạng bàn, đặt bàn và hủy đặt chỗ theo khung giờ.
 
-## Cây thư mục
+Các chức năng chính:
 
-```
-.
-├── .project, .classpath, .settings/   dự án Eclipse: nguồn src/ và test/, jar JUnit trong lib/, đầu ra bin/ (test: bin-test/), JavaSE-21, mã hoá UTF-8
-├── .gitignore
-├── README.md
-├── CLAUDE.md                   quy ước làm việc với Claude
+- Xem danh sách bàn và tình trạng đặt chỗ.
+- Đặt bàn theo khung giờ và số lượng khách.
+- Hủy đặt chỗ bằng mã đặt và tên khách.
+- Kiểm tra sức chứa và ngăn đặt trùng bàn trong cùng khung giờ.
+- Tính tỷ lệ lấp đầy theo khung giờ và toàn bộ ngày.
+- Phục vụ nhiều máy khách đồng thời.
+- Đồng bộ hoạt động đặt/hủy bằng cơ chế khóa.
+- Lưu trạng thái đặt chỗ xuống tệp và khôi phục khi máy chủ khởi động lại.
+
+## 2. Công nghệ sử dụng
+
+- **Java:** JDK 17 trở lên.
+- **Mục tiêu biên dịch:** Java 17 (`--release 17`).
+- **Giao tiếp mạng:** TCP Socket.
+- **Đồng thời:** ExecutorService, ReentrantLock và synchronized.
+- **Lưu trữ:** Java Serialization.
+- **Kiểm thử:** JUnit Platform Console Standalone 1.13.4.
+
+Ứng dụng sử dụng thư viện chuẩn Java cho chức năng chạy chính. JUnit chỉ được sử dụng khi biên dịch và chạy kiểm thử.
+
+Không yêu cầu Eclipse hoặc IDE để chạy chương trình.
+
+## 3. Cấu trúc dự án
+
+```text
+AJP201-INTEGRATION/
 ├── data/
-│   ├── ban.csv                 bàn mẫu: tiêu đề ma,sucChua và 8 bàn
-│   └── khung-gio.csv           khung giờ mẫu: tiêu đề gioBatDau và 4 khung giờ
+│   ├── ban.csv
+│   └── khung-gio.csv
 ├── docs/
 │   ├── danh-sach-chuc-nang.md
-│   └── so-do/                  9 sơ đồ .drawio.png, mở sửa được bằng draw.io
+│   ├── ket-qua-kiem-thu.txt
+│   └── so-do/
 ├── lib/
-│   └── junit-platform-console-standalone-1.13.4.jar   JUnit 5 (tải một lần, xem mục Chạy test)
+│   └── junit-platform-console-standalone-1.13.4.jar
 ├── src/
 │   └── de38_datchonhahang/
-│       ├── model/              dữ liệu dùng chung, không phụ thuộc tầng nào
-│       │   ├── Ban.java            record: mã bàn, sức chứa
-│       │   ├── KhungGio.java       record: giờ bắt đầu, so sánh được
-│       │   ├── DatCho.java         record: mã đặt, tên khách, bàn, khung giờ, số khách
-│       │   ├── TrangThaiBan.java   enum TRONG / DA_DAT
-│       │   ├── MaLoi.java          enum mã lỗi nghiệp vụ
-│       │   └── KetQua.java         sealed interface: kiểu kết quả duy nhất, kèm ThanhCong và ThatBai
-│       ├── nghiepvu/           không import mang, giaodien; không dùng java.net
-│       │   ├── DatChoService.java  xem, đặt, huỷ, tỷ lệ lấp đầy
-│       │   ├── KhoTrangThai.java   Map<KhungGio, Set<Ban>> và bảng mã đặt
-│       │   └── KhoaBan.java        một ReentrantLock cho mỗi bàn
+│       ├── model/
+│       ├── nghiepvu/
 │       ├── luutru/
-│       │   ├── CauHinhLoader.java      đọc ban.csv, khung-gio.csv
-│       │   ├── LuuTruTrangThai.java    tuần tự hoá trạng thái
-│       │   └── LuuTruException.java    ngoại lệ riêng cho lỗi tệp
 │       ├── mang/
-│       │   ├── DatChoServer.java       ServerSocket, bể luồng, hàm main
-│       │   ├── ClientHandler.java      phục vụ một kết nối
-│       │   ├── BoXuLyLenh.java         phân tích lệnh, định dạng phản hồi
-│       │   └── LoaiLenh.java           enum XEM / DAT / HUY
 │       └── giaodien/
-│           └── DatChoClient.java       máy khách console, có hàm main
-└── test/                       phép thử JUnit 5, cùng cây package với src/
-    └── de38_datchonhahang/model/KetQuaTest.java   test mẫu: Ban, KetQua
+├── test/
+│   └── de38_datchonhahang/
+│       ├── model/
+│       ├── luutru/
+│       ├── nghiepvu/
+│       ├── mang/
+│       └── giaodien/
+├── de38.jar
+├── kiemthu.bat
+├── README.md
+└── CLAUDE.md
 ```
 
-`bin/` là đầu ra khi biên dịch, không phải mã nguồn.
+### Mô tả các package
 
-**Kiểu kết quả dùng chung:** mọi phép trong `DatChoService` trả `KetQua<T>`, gồm `ThanhCong<T>(giaTri)` hoặc `ThatBai<T>(MaLoi, thongBao)`. Lỗi nghiệp vụ không ném ngoại lệ. Lỗi tệp là `LuuTruException`, tầng nghiệp vụ đổi thành `ThatBai(LOI_HE_THONG)`.
+| Package | Trách nhiệm |
+|---|---|
+| `model` | Các đối tượng dữ liệu, trạng thái và kết quả nghiệp vụ |
+| `nghiepvu` | Xử lý xem, đặt, hủy và quản lý trạng thái bàn |
+| `luutru` | Đọc cấu hình và lưu/khôi phục trạng thái |
+| `mang` | Máy chủ TCP, xử lý lệnh và phục vụ kết nối |
+| `giaodien` | Máy khách console |
 
-## Yêu cầu
+## 4. Yêu cầu môi trường
 
-- JDK 21 trở lên. Lệnh biên dịch luôn có `--release 21`, nên máy có JDK mới hơn (như JDK 25) vẫn cho ra mã Java 21.
-- Mở bằng Eclipse: File → Import → Existing Projects into Workspace. Nếu Eclipse báo thiếu `JavaSE-21`, vào Window → Preferences → Java → Installed JREs, thêm một JDK từ 21 trở lên, rồi kiểm tra ở Execution Environments.
+Cài đặt JDK 17 trở lên và bảo đảm các lệnh sau hoạt động trong CMD hoặc Terminal:
 
-## Biên dịch và chạy (từ thư mục gốc dự án)
-
-PowerShell:
-
-```
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-javac --release 21 -encoding UTF-8 -d bin (Get-ChildItem src -Recurse -Filter *.java).FullName
-# máy chủ: tệp bàn, tệp khung giờ, tệp trạng thái, cổng
-java "-Dstdout.encoding=UTF-8" "-Dstderr.encoding=UTF-8" -cp bin de38_datchonhahang.mang.DatChoServer data/ban.csv data/khung-gio.csv data/trang-thai.dat 5000
-# máy khách (cửa sổ khác hoặc máy khác): IP máy chủ, cổng
-java "-Dstdout.encoding=UTF-8" "-Dstderr.encoding=UTF-8" -cp bin de38_datchonhahang.giaodien.DatChoClient localhost 5000
+```cmd
+java -version
+javac -version
+jar --version
 ```
 
-cmd:
+Các công cụ `java`, `javac` và `jar` phải thuộc cùng một bộ JDK.
 
+Dự án được biên dịch với `--release 17`, vì vậy có thể sử dụng JDK mới hơn mà vẫn tạo bytecode tương thích Java 17.
+
+
+### 4.1. Cấu hình JDK trên Windows
+
+Nếu Windows chưa nhận diện các lệnh `java`, `javac` và `jar`, cần thiết lập biến môi trường.
+
+Mở CMD và thực hiện:
+
+```cmd
+set "JAVA_HOME=C:\duong-dan\toi\jdk-17"
+set "PATH=%JAVA_HOME%\bin;%PATH%"
 ```
-chcp 65001
-dir /s /b src\*.java > sources.txt
-javac --release 21 -encoding UTF-8 -d bin @sources.txt
-java -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -cp bin de38_datchonhahang.mang.DatChoServer data/ban.csv data/khung-gio.csv data/trang-thai.dat 5000
-java -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -cp bin de38_datchonhahang.giaodien.DatChoClient localhost 5000
+Thay `C:\duong-dan\toi\jdk-17` bằng đường dẫn JDK thực tế đã cài đặt.
+
+Kiểm tra:
+
+```cmd
+where java
+where javac
+where jar
+
+java -version
+javac -version
+jar --version
 ```
+Các công cụ phải thuộc cùng một bộ JDK.
 
-Linux / macOS:
+Lưu ý: lệnh `set` chỉ có hiệu lực trong cửa sổ CMD hiện tại. Muốn cấu hình lâu dài, thiết lập `JAVA_HOME` và bổ sung `%JAVA_HOME%\bin` vào biến môi trường `Path` của Windows.
 
-```
-find src -name '*.java' > sources.txt
-javac --release 21 -encoding UTF-8 -d bin @sources.txt
-java -cp bin de38_datchonhahang.mang.DatChoServer data/ban.csv data/khung-gio.csv data/trang-thai.dat 5000
-java -cp bin de38_datchonhahang.giaodien.DatChoClient localhost 5000
-```
+## 5. Dữ liệu cấu hình
 
-Dòng đầu và hai tham số `-D...encoding=UTF-8` giúp console Windows in đúng tiếng Việt có dấu. Trong PowerShell phải giữ ngoặc kép quanh `-D...`, nếu không PowerShell tách sai tham số. Khi chạy trên hai máy, thay `localhost` bằng IP của máy chủ trong mạng nội bộ.
+### 5.1. Danh sách bàn
 
-Các tham số của máy chủ (tệp bàn, khung giờ, trạng thái, cổng) là dự kiến, chốt khi làm CN-04, CN-11, CN-16. Hiện cả hai lệnh `java` đều dừng với `UnsupportedOperationException` (CN-11 và CN-12 chưa làm).
+Tệp `data/ban.csv`:
 
-## Đóng gói jar
-
-```
-jar --create --file de38.jar --main-class de38_datchonhahang.mang.DatChoServer -C bin .
-java -jar de38.jar data/ban.csv data/khung-gio.csv data/trang-thai.dat 5000
-```
-
-## Chạy test
-
-JUnit 5 dùng bản đóng gói sẵn `junit-platform-console-standalone` (dòng 1.x tương ứng JUnit 5.13), đặt trong `lib/`. Làm theo thứ tự: tải jar (một lần), biên dịch mã chính vào `bin/` (mục Biên dịch ở trên), biên dịch test vào `bin-test/`, rồi chạy.
-
-Tải jar một lần. PowerShell:
-
-```
-Invoke-WebRequest -Uri https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.13.4/junit-platform-console-standalone-1.13.4.jar -OutFile lib/junit-platform-console-standalone-1.13.4.jar
-```
-
-cmd, Linux, macOS (`curl` có sẵn trên Windows 10 trở lên):
-
-```
-curl -L -o lib/junit-platform-console-standalone-1.13.4.jar https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.13.4/junit-platform-console-standalone-1.13.4.jar
-```
-
-Biên dịch và chạy test. PowerShell:
-
-```
-javac --release 21 -encoding UTF-8 -cp "bin;lib/junit-platform-console-standalone-1.13.4.jar" -d bin-test (Get-ChildItem test -Recurse -Filter *.java).FullName
-java "-Dstdout.encoding=UTF-8" -jar lib/junit-platform-console-standalone-1.13.4.jar execute --class-path "bin;bin-test" --scan-class-path
+```csv
+ma,sucChua
+B01,2
+B02,2
+B03,4
+B04,4
+B05,4
+B06,6
+B07,6
+B08,8
 ```
 
-cmd:
+Trong đó:
 
+- `ma`: mã bàn.
+- `sucChua`: số khách tối đa của bàn.
+
+### 5.2. Danh sách khung giờ
+
+Tệp `data/khung-gio.csv`:
+
+```csv
+gioBatDau
+11
+12
+18
+19
 ```
-dir /s /b test\*.java > tests.txt
-javac --release 21 -encoding UTF-8 -cp "bin;lib/junit-platform-console-standalone-1.13.4.jar" -d bin-test @tests.txt
-java -Dstdout.encoding=UTF-8 -jar lib/junit-platform-console-standalone-1.13.4.jar execute --class-path "bin;bin-test" --scan-class-path
+
+Mỗi giá trị biểu thị một khung giờ bắt đầu trong ngày.
+
+### 5.3. Tệp lưu trạng thái
+
+Máy chủ nhận đường dẫn tệp trạng thái thông qua tham số khởi động thứ ba.
+
+Ví dụ:
+
+```text
+data/trang-thai.dat
 ```
 
-Linux / macOS (dấu phân cách classpath là `:`):
+Khi tệp chưa tồn tại, hệ thống bắt đầu với trạng thái đặt chỗ rỗng.
 
+Sau khi thực hiện thao tác đặt hoặc hủy thành công, trạng thái mới được ghi xuống tệp.
+
+Khi khởi động lại, máy chủ đọc tệp và khôi phục các lượt đặt chỗ. Các thông tin không phù hợp với cấu hình hiện tại sẽ bị từ chối trong quá trình khôi phục.
+
+**Lưu ý:** Đường dẫn cấu hình và tệp trạng thái được tính tương đối từ thư mục làm việc hiện tại. Khi chạy chương trình, nên đứng tại thư mục gốc dự án.
+
+## 6. Biên dịch và đóng gói
+
+Thực hiện tại thư mục gốc dự án.
+
+### 6.1. Chuẩn bị thư mục biên dịch
+
+Windows CMD:
+
+```cmd
+set "BUILD=%TEMP%\AJP201-build"
+set "SOURCES=%TEMP%\AJP201-sources.txt"
+
+if exist "%BUILD%" rmdir /s /q "%BUILD%"
+mkdir "%BUILD%"
 ```
-find test -name '*.java' > tests.txt
-javac --release 21 -encoding UTF-8 -cp "bin:lib/junit-platform-console-standalone-1.13.4.jar" -d bin-test @tests.txt
-java -jar lib/junit-platform-console-standalone-1.13.4.jar execute --class-path "bin:bin-test" --scan-class-path
+
+### 6.2. Liệt kê toàn bộ mã nguồn
+
+```cmd
+powershell -NoProfile -Command "Get-ChildItem src -Recurse -Filter *.java | ForEach-Object FullName | Set-Content -Encoding ASCII '%TEMP%\AJP201-sources.txt'"
 ```
 
-Kết quả mong đợi với test mẫu: 3 test đạt, 0 test lỗi. Test mẫu chỉ kiểm tra `Ban` và `KetQua`; các chức năng khác còn là khung nên chưa có test.
+### 6.3. Biên dịch
 
-Trong Eclipse: chuột phải `KetQuaTest.java` → Run As → JUnit Test. Cần tải jar vào `lib/` trước, nếu không Eclipse báo thiếu thư viện.
+```cmd
+javac --release 17 -encoding UTF-8 -d "%BUILD%" @"%SOURCES%"
+```
 
-Muốn dùng bản JUnit mới hơn thì đổi số phiên bản trong tên tệp jar, trong `.classpath` và trong các lệnh trên (dòng 1.x là JUnit 5; dòng 6.x là JUnit 6).
+Nếu không xuất hiện lỗi, quá trình biên dịch đã hoàn thành.
+
+### 6.4. Tạo JAR
+
+```cmd
+jar --create --file de38.jar --main-class de38_datchonhahang.mang.DatChoServer -C "%BUILD%" .
+```
+
+JAR được tạo tại thư mục gốc dự án.
+
+Kiểm tra:
+
+```cmd
+dir de38.jar
+```
+
+## 7. Chạy chương trình
+
+### 7.1. Khởi động máy chủ
+
+Mở CMD thứ nhất tại thư mục gốc dự án:
+
+```cmd
+java -jar de38.jar data\ban.csv data\khung-gio.csv data\trang-thai.dat 5000
+```
+
+Tham số:
+
+| Tham số | Ý nghĩa |
+|---|---|
+| `data\ban.csv` | Tệp cấu hình bàn |
+| `data\khung-gio.csv` | Tệp cấu hình khung giờ |
+| `data\trang-thai.dat` | Tệp lưu trạng thái |
+| `5000` | Cổng TCP |
+
+Giữ cửa sổ máy chủ mở trong thời gian phục vụ khách.
+
+Nếu máy chủ khởi động thành công, chương trình bắt đầu lắng nghe kết nối tại cổng được chỉ định.
+
+### 7.2. Khởi động máy khách
+
+Mở CMD thứ hai tại thư mục gốc dự án:
+
+```cmd
+java -cp de38.jar de38_datchonhahang.giaodien.DatChoClient localhost 5000
+```
+
+Nếu Client chạy trên một máy khác trong mạng nội bộ, thay `localhost` bằng địa chỉ IP của máy chủ.
+
+Ví dụ:
+
+```cmd
+java -cp de38.jar de38_datchonhahang.giaodien.DatChoClient 192.168.1.10 5000
+```
+
+## 8. Cú pháp lệnh
+
+Hệ thống hỗ trợ ba lệnh chính.
+
+### 8.1. Xem tình trạng bàn
+
+Cú pháp:
+
+```text
+XEM
+```
+
+Liệt kê tất cả bàn theo các khung giờ.
+
+Hoặc:
+
+```text
+XEM <gio>
+```
+
+Ví dụ:
+
+```text
+XEM 19
+```
+
+Kết quả hiển thị mã bàn, sức chứa và trạng thái `TRONG` hoặc `DA_DAT`, kèm tỷ lệ lấp đầy.
+
+### 8.2. Đặt bàn
+
+Cú pháp:
+
+```text
+DAT <maBan> <gio> <soKhach> <tenKhach>
+```
+
+Ví dụ:
+
+```text
+DAT B03 19 3 Nguyen Van A
+```
+
+Nếu đặt thành công:
+
+```text
+OK DAT DC01
+END
+```
+
+Mã đặt chỗ do hệ thống tự sinh.
+
+Nếu bàn đã được đặt trong cùng khung giờ, số khách vượt sức chứa hoặc tham số không hợp lệ, hệ thống trả về thông báo `LOI`.
+
+### 8.3. Hủy đặt chỗ
+
+Cú pháp:
+
+```text
+HUY <maDat> <tenKhach>
+```
+
+Ví dụ:
+
+```text
+HUY DC01 Nguyen Van A
+```
+
+Nếu hủy thành công:
+
+```text
+OK HUY DC01
+END
+```
+
+Tên khách phải khớp với thông tin đặt chỗ.
+
+### 8.4. Định dạng phản hồi
+
+| Tiền tố | Ý nghĩa |
+|---|---|
+| `OK` | Thao tác thành công |
+| `LOI` | Thao tác không thành công |
+| `END` | Kết thúc phản hồi của một lệnh |
+
+Client đọc phản hồi đến `END` trước khi gửi lệnh tiếp theo.
+
+### 8.5. Đóng chương trình
+
+- Đóng Client: nhấn `Ctrl+Z`, sau đó Enter trong CMD Windows.
+- Dừng Server: nhấn `Ctrl+C` tại cửa sổ CMD đang chạy Server.
+
+## 9. Đồng bộ và phục vụ nhiều máy khách
+
+Máy chủ hỗ trợ nhiều kết nối TCP đồng thời bằng vòng `accept`, `ClientHandler` và bể luồng.
+
+Để bảo đảm dữ liệu nhất quán:
+
+- Mỗi bàn có khóa riêng.
+- Các thao tác kiểm tra và đặt bàn được bảo vệ trong vùng khóa.
+- Các thao tác lưu trạng thái được bảo vệ bằng khóa lưu trữ.
+- Các thao tác có bật lưu trữ được tuần tự hóa bằng khóa giao dịch.
+- Khi lưu thất bại, hệ thống hoàn tác thay đổi nghiệp vụ tương ứng.
+- Các phương thức lấy dữ liệu hiển thị trả về bản sao phù hợp để tránh sửa trực tiếp trạng thái nội bộ.
+
+## 10. Lưu và khôi phục trạng thái
+
+Hệ thống sử dụng Java Serialization để lưu danh sách `DatCho` xuống tệp.
+
+Quy trình:
+
+1. Khi khởi động, máy chủ đọc file trạng thái.
+2. Kiểm tra dữ liệu và đối chiếu với cấu hình bàn, khung giờ.
+3. Khôi phục danh sách đặt chỗ và cấu trúc trạng thái bàn.
+4. Sau thao tác đặt/hủy thành công, lưu trạng thái mới.
+5. Khi máy chủ khởi động lại, dữ liệu cũ được đọc và phục hồi.
+
+Quá trình lưu sử dụng tệp tạm trước khi thay thế tệp trạng thái chính. Nếu hệ thống hỗ trợ, thao tác thay thế sử dụng `ATOMIC_MOVE`.
+
+Nếu dữ liệu lưu trữ bị hỏng hoặc không hợp lệ, hệ thống báo lỗi thay vì âm thầm bỏ qua dữ liệu.
+
+## 11. Kiểm thử
+
+### 11.1. Thư viện kiểm thử
+
+JUnit được cung cấp trong:
+
+```text
+lib/junit-platform-console-standalone-1.13.4.jar
+```
+
+Thư viện này chỉ cần thiết khi chạy kiểm thử, không cần khi sử dụng JAR chính.
+
+### 11.2. Chạy toàn bộ test trên Windows
+
+Tại thư mục gốc dự án:
+
+```cmd
+kiemthu.bat
+```
+
+Script sẽ:
+
+1. Xóa thư mục đầu ra `out` cũ.
+2. Biên dịch toàn bộ `src` và `test` theo Java 17.
+3. Chạy toàn bộ bộ test năm lần liên tiếp.
+4. Ghi kết quả vào `docs/ket-qua-kiem-thu.txt`.
+
+### 11.3. Kết quả kiểm thử đã ghi nhận
+
+Tại lần nghiệm thu phiên bản này:
+
+| Tiêu chí | Kết quả |
+|---|---:|
+| Tổng test mỗi lần chạy | 171 |
+| Số lần chạy liên tiếp | 5 |
+| Test thành công mỗi lần | 171 |
+| Test thất bại mỗi lần | 0 |
+| Tổng lượt test thành công | 855 |
+
+Các kiểm thử bao gồm:
+
+- Model và cấu hình.
+- Nghiệp vụ đặt, hủy, xem.
+- Tỷ lệ lấp đầy.
+- Khóa bàn và đồng bộ nhiều luồng.
+- Máy chủ TCP và máy khách.
+- Phục vụ nhiều máy khách.
+- Lưu và khôi phục trạng thái.
+- Xử lý lỗi và rollback.
+
+Ngoài unit test, nhóm đã kiểm tra TCP thực tế với các tình huống đặt chỗ, hủy đặt chỗ, dừng máy chủ, khởi động lại và xác nhận trạng thái được phục hồi từ tệp.
+
+**Thông tin môi trường kiểm thử:** Việc biên dịch với `--release 17` và chạy 171 test đã được xác nhận bằng JDK 25. Chưa ghi nhận kết quả chạy trực tiếp trên JVM 17.
+
+Báo cáo chi tiết nằm tại:
+
+```text
+docs/ket-qua-kiem-thu.txt
+```
+
+## 12. Tình trạng hoàn thành chức năng
+
+| Nhóm chức năng | Trạng thái |
+|---|---|
+| CN-01 đến CN-09 | Đã triển khai |
+| CN-10 đến CN-12 | Đã triển khai |
+| CN-13 đến CN-15 | Đã triển khai |
+| CN-16 | Đã triển khai và kiểm thử |
+| CN-17 – Đổi giờ | Chưa triển khai |
+| CN-18 – Danh sách chờ | Chưa triển khai |
+| CN-19 – Đóng gói và hồ sơ nộp | Đang hoàn thiện |
+
+CN-17 và CN-18 là các chức năng mở rộng, không thuộc phạm vi triển khai bắt buộc hiện tại.
+
+## 13. Tài liệu dự án
+
+- Bảng chức năng: `docs/danh-sach-chuc-nang.md`.
+- Sơ đồ thiết kế: `docs/so-do/`.
+- Báo cáo kết quả kiểm thử: `docs/ket-qua-kiem-thu.txt`.
+
+Các tài liệu hồ sơ nộp bổ sung được chuẩn bị riêng trong gói bàn giao của nhóm.
+
+---
+
+**Đề 38 – Ứng dụng đặt chỗ nhà hàng nhiều máy khách
+**Học phần AJP201 – Lập trình Java nâng cao
