@@ -225,7 +225,7 @@ dir de38.jar
 Mở CMD thứ nhất tại thư mục gốc dự án:
 
 ```cmd
-java -jar de38.jar data\ban.csv data\khung-gio.csv data\trang-thai.dat 5000
+java "-Dstdout.encoding=UTF-8" "-Dstderr.encoding=UTF-8" -cp bin de38_datchonhahang.mang.DatChoServer data/ban.csv data/khung-gio.csv data/trang-thai.dat 5000
 ```
 
 Tham số:
@@ -246,7 +246,7 @@ Nếu máy chủ khởi động thành công, chương trình bắt đầu lắn
 Mở CMD thứ hai tại thư mục gốc dự án:
 
 ```cmd
-java -cp de38.jar de38_datchonhahang.giaodien.DatChoClient localhost 5000
+ java "-Dstdout.encoding=UTF-8" "-Dstderr.encoding=UTF-8" -cp bin de38_datchonhahang.giaodien.DatChoClient localhost 5000
 ```
 
 Nếu Client chạy trên một máy khác trong mạng nội bộ, thay `localhost` bằng địa chỉ IP của máy chủ.
